@@ -21,6 +21,7 @@ type SeedPost = {
   created_at: string;
   updated_at: string;
   faqs: Array<{ question: string; answer: string }>;
+  quiz?: Array<{ question: string; answers: string[]; correct: number; explanation: string }>;
   markdown: string;
   content: Record<string, unknown> | null;
 };
@@ -43,6 +44,7 @@ function seedToPostRecord(seed: SeedPost): PostRecord {
     created_at: seed.created_at,
     updated_at: seed.updated_at,
     faqs: seed.faqs || null,
+    quiz: seed.quiz || null,
     markdown_content: seed.markdown || null,
     content: seed.content ? JSON.stringify(seed.content) : null,
   };

@@ -7,11 +7,13 @@ import { markdownToHtml } from "@/lib/markdown";
 import type { PostRecord } from "@/types/post";
 import { getArticleSchema, getFAQSchema, getBreadcrumbSchema } from "@/lib/schema";
 import { ArticleContent } from "@/components/ArticleContent";
+import { ArticleQuiz } from "@/components/article/ArticleQuiz";
 import { MobileTOC } from "@/components/MobileTOC";
 import { BottomTabBar } from "@/components/BottomTabBar";
 import { ArticleLayout } from "@/components/article/ArticleLayout";
 import { ArticleHero } from "@/components/article/ArticleHero";
 import { SeriesNav } from "@/components/article/SeriesNav";
+import { getSeriesForSlug } from "@/lib/series-config";
 import "@/styles/article-prose.css";
 import "@/styles/article-layout.css";
 
@@ -66,67 +68,12 @@ function extractHeadings(html: string) {
   return items.slice(0, 16);
 }
 
-type QuizData = {
-  question: string;
-  answers: string[];
-  correct: number;
-  explanation: string;
-};
-
-function extractQuizzes(html: string): QuizData[] {
-  const regex = /<div class="quiz-block"[^>]*data-question="([^"]*)"[^>]*data-answers="([^"]*)"[^>]*data-correct="(\d)"[^>]*data-explanation="([^"]*)"[^>]*>[\s\S]*?<\/div>/gi;
-  const quizzes: QuizData[] = [];
-  let match;
-  while ((match = regex.exec(html)) !== null) {
-    try {
-      quizzes.push({
-        question: match[1] || "",
-        answers: JSON.parse(match[2].replace(/&quot;/g, '"')) as string[],
-        correct: parseInt(match[3], 10),
-        explanation: match[4] || "",
-      });
-    } catch {
-      // skip invalid
-    }
-  }
-  return quizzes;
-}
-
 function extractInlineFaqs(markdown: string): Array<{ question: string; answer: string }> {
   const matches = [...markdown.matchAll(/\[!FAQ\]\s*([^\n]+?)\s*::([^\n]*?)\[\/!FAQ\]/gi)];
   return matches.map((m) => ({
     question: m[1].trim(),
     answer: m[2].trim(),
   }));
-}
-
-function stripQuizBlocks(html: string): string {
-  const result: string[] = [];
-  let i = 0;
-  while (i < html.length) {
-    const idx = html.indexOf('<div class="quiz-block"', i);
-    if (idx === -1) {
-      result.push(html.slice(i));
-      break;
-    }
-    result.push(html.slice(i, idx));
-    let depth = 0;
-    let j = idx;
-    while (j < html.length) {
-      if (html.startsWith("<div", j)) depth++;
-      else if (html.startsWith("</div", j)) {
-        depth--;
-        if (depth === 0) {
-          const endClose = html.indexOf(">", j);
-          j = endClose + 1;
-          break;
-        }
-      }
-      j++;
-    }
-    i = j;
-  }
-  return result.join("");
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -179,8 +126,7 @@ export default async function BlogPostPage({ params }: Params) {
   const html = postRecord.markdown_content
     ? markdownToHtml(postRecord.markdown_content)
     : renderTiptapHtml(post?.content ?? null);
-  const quizzes = extractQuizzes(html);
-  const cleanHtml = stripH1(quizzes.length > 0 ? stripQuizBlocks(html) : html);
+  const cleanHtml = stripH1(html);
   const references = postRecord.references ?? [];
   const headings = extractHeadings(cleanHtml);
 
@@ -229,16 +175,7 @@ export default async function BlogPostPage({ params }: Params) {
     { name: post.title, url: `${baseUrl}/blog/${post.slug}` },
   ]);
 
-  const tierOrder = ["basic", "intermediate", "advanced", "expert", "master"];
-  const seriesPosts = post.tier
-    ? allPosts
-        .filter((item) => item.slug !== post.slug && item.category === post.category && item.tier)
-        .sort((a, b) => tierOrder.indexOf(a.tier || "basic") - tierOrder.indexOf(b.tier || "basic"))
-    : [];
-
-  const allSeriesPosts = post.tier
-    ? [post, ...seriesPosts].sort((a, b) => tierOrder.indexOf(a.tier || "basic") - tierOrder.indexOf(b.tier || "basic"))
-    : [];
+  const seriesInfo = getSeriesForSlug(post.slug);
 
   return (
     <>
@@ -280,7 +217,7 @@ export default async function BlogPostPage({ params }: Params) {
 
         {/* Article body */}
         <section data-article-body aria-label="Article content">
-          <ArticleContent html={cleanHtml} quizzes={quizzes} />
+          <ArticleContent html={cleanHtml} />
         </section>
 
         {/* Article footer tags */}
@@ -299,12 +236,18 @@ export default async function BlogPostPage({ params }: Params) {
           </div>
         )}
 
+        {/* Quiz */}
+        <ArticleQuiz quiz={postRecord.quiz} />
+
         {/* Series Navigation */}
-        <SeriesNav
-          seriesPosts={allSeriesPosts}
-          currentSlug={post.slug}
-          category={post.category ?? ""}
-        />
+        {seriesInfo && (
+          <SeriesNav
+            series={seriesInfo.series}
+            partIndex={seriesInfo.partIndex}
+            currentSlug={post.slug}
+            allPosts={allPosts}
+          />
+        )}
 
         {/* Author bio */}
         <div className="author-bio">

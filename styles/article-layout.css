@@ -457,39 +457,7 @@
   border-bottom-color: var(--accent);
 }
 
-/* SeriesNav */
-.series-nav {
-  margin-top: 2rem;
-  padding: 1.125rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
-.series-nav-label {
-  font-family: var(--font-head, 'Exo 2', sans-serif);
-  font-size: .625rem;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  color: var(--text-dim);
-  margin-bottom: .75rem;
-  display: block;
-}
-
-.series-nav-links {
-  display: flex;
-  gap: 1rem;
-}
-
-.series-nav-link {
-  font-family: var(--font-head, 'Exo 2', sans-serif);
-  font-size: .75rem;
-  color: var(--accent);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: .3rem;
-}
+/* SeriesNav — styles live in globals.css */
 
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 1199px) {
