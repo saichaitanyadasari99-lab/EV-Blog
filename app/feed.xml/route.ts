@@ -1,0 +1,29 @@
+import { getPublicSupabaseClient } from "@/lib/supabase/public";
+
+export const dynamic = "force-dynamic";
+const base = "https://www.evpulse.co.in";
+const xml = (s: string) => s.replace(/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, "")
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+export async function GET() {
+  const { data, error } = await getPublicSupabaseClient().from("posts")
+    .select("slug,title,excerpt,created_at").eq("published",true)
+    .order("created_at",{ascending:false}).order("slug").limit(25);
+  if (error || !data?.length) return new Response("Feed temporarily unavailable", {status:503,headers:{"Retry-After":"300"}});
+  const items = data.map(post => {
+    const url = base + "/blog/" + encodeURIComponent(post.slug);
+    const date = new Date(post.created_at);
+    const summary = String(post.excerpt ?? "").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+    return "<item><title>"+xml(post.title)+"</title><link>"+xml(url+"?utm_source=rss&utm_medium=feed")+
+      "</link><guid isPermaLink=\"true\">"+xml(url)+"</guid>"+
+      (Number.isFinite(date.getTime()) ? "<pubDate>"+date.toUTCString()+"</pubDate>" : "")+
+      "<description>"+xml(summary)+"</description></item>";
+  });
+  const feed = '<?xml version="1.0" encoding="UTF-8"?>'+
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'+
+    '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
+    '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
+    '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    items.join("\n")+'</channel></rss>';
+  return new Response(feed,{headers:{"Content-Type":"application/rss+xml; charset=utf-8","Cache-Control":"public, max-age=300, s-maxage=900, stale-while-revalidate=300"}});
+}

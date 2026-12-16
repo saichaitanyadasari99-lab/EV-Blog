@@ -35,6 +35,8 @@ export function SiteFooter() {
           <section className="footer-col">
             <h4>Site</h4>
             <Link href="/blogs">Archive</Link>
+            <Link href="/resources/battery-loss">Battery loss worksheet</Link>
+            <a href="/feed.xml">Article feed (RSS)</a>
           </section>
         </div>
 

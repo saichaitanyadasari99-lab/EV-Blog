@@ -143,6 +143,7 @@ export default function RootLayout({
       className={`${syne.variable} ${dmSerifDisplay.variable} ${dmSans.variable} ${ibmMono.variable} ${plusJakarta.variable} ${jetBrainsMono.variable} ${exo2.variable} ${sourceSerif4.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <head>
+        <link rel="alternate" type="application/rss+xml" title="EVPulse articles" href="/feed.xml" />
         <meta name="theme-color" content="#0099b8" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
