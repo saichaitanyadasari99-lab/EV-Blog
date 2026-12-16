@@ -48,8 +48,9 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/blogs" className="btn-primary">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+              <a href="#newsletter" className="btn-primary">Get the free weekly brief</a>
+              <Link href="/blogs" className="btn-outline">
                 Explore Articles
               </Link>
               <Link href="/calculators" className="btn-outline">
@@ -229,16 +230,16 @@ export default async function HomePage() {
       </section>
 
       {/* Newsletter CTA Section */}
-      <section id="newsletter" className="wrapper my-20">
+      <section id="newsletter" className="wrapper my-20 scroll-mt-24">
         <div className="nl-section">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <p className="text-xs font-bold tracking-widest uppercase text-brand mb-3 font-mono">Newsletter</p>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Stay Ahead in EV Engineering</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">The EVPulse Weekly Brief</h2>
               <p className="text-text2 mb-6 leading-relaxed">
-                Weekly technical insights, battery design patterns, and engineering tools — straight to your inbox.
+                How does a BMS estimate charge without measuring it directly? Get a practical battery engineering question, a worked explanation and a useful tool in your inbox each week.
               </p>
-              <p className="text-sm text-text3 font-mono">↗ Joined by 500+ EV engineers</p>
+              <p className="text-sm text-text3 font-mono">Free weekly email · No name required</p>
             </div>
             <NewsletterForm />
           </div>

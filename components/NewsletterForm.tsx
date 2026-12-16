@@ -4,14 +4,13 @@ import { useState } from "react";
 
 export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setStatus("error");
       setMessage("Please enter a valid email address.");
       return;
@@ -24,7 +23,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: name.trim() || "Newsletter Subscriber",
+          name: "Newsletter Subscriber",
           email: email.trim(),
           subject: "Newsletter Subscription",
           message: "Subscribed via homepage form",
@@ -36,9 +35,9 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
 
       if (res.ok) {
         setStatus("success");
-        setMessage("Thanks for subscribing!");
+        setMessage("You’re subscribed to the EVPulse Weekly Brief.");
         setEmail("");
-        setName("");
+
       } else {
         // Handle duplicate email error specifically
         if (res.status === 409) {
@@ -59,24 +58,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     return (
       <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
         <input
-          type="text"
-          placeholder="Your name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          disabled={status === "loading" || status === "success"}
-          style={{
-            background: "rgba(255,255,255,0.15)",
-            border: "1px solid rgba(255,255,255,0.25)",
-            borderRadius: "8px",
-            color: "#fff",
-            fontSize: "13px",
-            height: "36px",
-            padding: "0 12px",
-            width: "100%",
-          }}
-        />
-        <input
-          type="email"
+          type="email" required autoComplete="email" aria-label="Email address for the weekly EVPulse newsletter"
           placeholder="your@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -112,7 +94,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           {status === "loading" ? "..." : status === "success" ? "Done" : "Subscribe"}
         </button>
         {message && (
-          <span style={{ color: status === "error" ? "var(--red)" : "var(--green)", fontSize: "12px" }}>
+          <span role="status" style={{ color: status === "error" ? "var(--red)" : "var(--green)", fontSize: "12px" }}>
             {message}
           </span>
         )}
@@ -121,16 +103,9 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="nl-form-stack">
+    <form onSubmit={handleSubmit} className="nl-form-stack" style={{display:"flex",flexDirection:"column",gap:"12px"}}>
       <input
-        type="text"
-        placeholder="Your name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        disabled={status === "loading" || status === "success"}
-      />
-      <input
-        type="email"
+        type="email" required autoComplete="email" aria-label="Email address for the weekly EVPulse newsletter"
         placeholder="your@email.com"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
@@ -143,7 +118,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
         {status === "loading" ? "..." : status === "success" ? "Done" : "Subscribe"}
       </button>
       {message && (
-        <span style={{ color: status === "error" ? "var(--red)" : "var(--green)", fontSize: "12px", gridColumn: "1 / -1" }}>
+        <span role="status" style={{ color: status === "error" ? "var(--red)" : "var(--green)", fontSize: "12px", gridColumn: "1 / -1" }}>
           {message}
         </span>
       )}

@@ -122,7 +122,7 @@ export async function POST(request: Request) {
       if (error.message.includes("duplicate key") || error.code === "23505") {
         return NextResponse.json({ error: "This email has already been registered." }, { status: 409 });
       }
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json({ error: "Unable to subscribe right now. Please try again." }, { status: 500 });
     }
     
     return NextResponse.json({ success: true });
@@ -135,28 +135,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid email format." }, { status: 400 });
   }
 
-  const { error: subError } = await supabase.from("newsletter_subscribers").insert({
-    email,
-    full_name: name,
-    source: "contact-form",
-    opted_in: true,
-  });
-
-  if (subError) {
-    if (subError.message.includes("duplicate key") || subError.code === "23505") {
-      return NextResponse.json({ error: "This email has already been registered." }, { status: 409 });
-    }
-    return NextResponse.json(
-      {
-        error:
-          subError.message.includes("relation")
-            ? "Database tables not found. Run the new SQL setup for contact/newsletter tables."
-            : subError.message,
-      },
-      { status: 500 },
-    );
-  }
-
+  // Contact inquiries do not grant permission to send newsletters.
   const { error: inquiryError } = await supabase.from("contact_submissions").insert({
     full_name: name,
     email,
