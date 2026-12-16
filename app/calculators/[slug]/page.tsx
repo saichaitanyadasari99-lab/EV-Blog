@@ -38,8 +38,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "Q = m_dot * c_p * Delta T, Re = rho * v * D_h / mu, h = Nu * k / D_h",
     component: CoolingPlateCalculator,
     related: [
-      { title: "Thermal Runaway Detection Feature Engineering", href: "/blog/thermal-runaway-detection-feature-engineering" },
-      { title: "Battery Preconditioning Time Benefit", href: "/blog/battery-preconditioning-time-benefit" },
+      { title: "Battery pack cooling methods for Indian conditions", href: "/blog/pack-thermal-management-cooling-topologies-india-expert" },
+      { title: "How cells and battery packs generate heat", href: "/blog/heat-generation-lithium-ion-cells-and-pack" },
     ],
   },
   "heat-generation": {
@@ -48,8 +48,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "P_heat = I^2 * R, Delta T ~= Q * t / (m * c_p)",
     component: HeatGenerationCalculator,
     related: [
-      { title: "Winter Range Loss Heat Pump vs PTC", href: "/blog/winter-range-loss-heat-pump-vs-ptc" },
-      { title: "Thermal Runaway Detection Feature Engineering", href: "/blog/thermal-runaway-detection-feature-engineering" },
+      { title: "How cells and battery packs generate heat", href: "/blog/heat-generation-lithium-ion-cells-and-pack" },
+      { title: "Battery pack cooling methods for Indian conditions", href: "/blog/pack-thermal-management-cooling-topologies-india-expert" },
     ],
   },
   "bus-bar": {
@@ -58,8 +58,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "R = rho * L / A, P_loss = I^2 * R",
     component: BusBarCalculator,
     related: [
-      { title: "CAN FD vs Ethernet for Zonal BMS", href: "/blog/can-fd-vs-ethernet-zonal-bms" },
-      { title: "Active Balancing Topologies and Transfer Efficiency", href: "/blog/active-balancing-topologies-efficiency" },
+      { title: "How cells and battery packs generate heat", href: "/blog/heat-generation-lithium-ion-cells-and-pack" },
+      { title: "What goes into an EV battery pack?", href: "/blog/ev-battery-pack-not-bigger-phone-battery-basic" },
     ],
   },
   "pack-size": {
@@ -68,8 +68,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "V_pack = S * V_cell, Ah_pack = P * Ah_cell, E_kWh = V_pack * Ah_pack / 1000",
     component: PackSizeCalculator,
     related: [
-      { title: "LFP vs NMC DCIR Rise Cycle Aging", href: "/blog/lfp-vs-nmc-dcir-rise-cycle-aging" },
-      { title: "EKF vs UKF for SOC Estimation in BMS", href: "/blog/ekf-vs-ukf-soc-estimation-bms" },
+      { title: "How cell format shapes battery pack design", href: "/blog/prismatic-cylindrical-pouch-cell-format-pack-architecture-intermediate" },
+      { title: "What goes into an EV battery pack?", href: "/blog/ev-battery-pack-not-bigger-phone-battery-basic" },
     ],
   },
   "soc-estimator": {
@@ -78,8 +78,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "SOC = f(OCV, T, chemistry)",
     component: SocEstimatorCalculator,
     related: [
-      { title: "OCV SOC Hysteresis Modeling for LFP Cells", href: "/blog/ocv-soc-hysteresis-modeling-lfp-cells" },
-      { title: "EKF vs UKF for SOC Estimation in BMS", href: "/blog/ekf-vs-ukf-soc-estimation-bms" },
+      { title: "Why battery percentage estimates drift", href: "/blog/ev-battery-percentage-wrong-coulomb-counting-explained-beginners" },
+      { title: "How a BMS estimates charge, balances cells and protects a pack", href: "/blog/bms-algorithms-soc-balancing-protection-intermediate" },
     ],
   },
   "charging-time": {
@@ -88,8 +88,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "t = E / P, with CV taper after SOC threshold",
     component: ChargingTimeCalculator,
     related: [
-      { title: "DC Fast Charge Taper Curves 10 to 80", href: "/blog/dc-fast-charge-taper-curves-10-80" },
-      { title: "Ioniq 5 800V Charging Behavior Review", href: "/blog/ioniq-5-800v-charging-behavior-review" },
+      { title: "AC and DC charging in India explained", href: "/blog/ev-charging-ac-vs-dc-india-explained-basic" },
+      { title: "How DC fast charging affects battery life", href: "/blog/dc-fast-charging-battery-degradation-india-advanced" },
     ],
   },
   "range-estimator": {
@@ -98,8 +98,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "P = 0.5 * rho * C_d * A * v^3 + m * g * C_rr * v",
     component: RangeEstimatorCalculator,
     related: [
-      { title: "HVAC Load Sensitivity in Wh per km", href: "/blog/hvac-load-sensitivity-wh-per-km" },
-      { title: "BMW i4 Range Consistency Review", href: "/blog/bmw-i4-edrive40-range-consistency-review" },
+      { title: "Why the displayed driving range can change overnight", href: "/blog/why-your-ev-shows-300-km-at-night-but-only-190-km-by-morning" },
+      { title: "BMW i4 eDrive40 range across different temperatures", href: "/blog/bmw-i4-edrive40-range-consistency-review" },
     ],
   },
   "cell-comparison": {
@@ -108,8 +108,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "Normalized score = 100 * (x - min) / (max - min)",
     component: CellComparisonCalculator,
     related: [
-      { title: "Silicon Anode Expansion Mitigation Strategies", href: "/blog/silicon-anode-expansion-mitigation-strategies" },
-      { title: "Electrolyte Additives for High Voltage Stability", href: "/blog/electrolyte-additives-high-voltage-stability" },
+      { title: "NMC or LFP for commercial EV battery packs?", href: "/blog/nmc-vs-lfp-commercial-ev-pack-engineering" },
+      { title: "How cell format shapes battery pack design", href: "/blog/prismatic-cylindrical-pouch-cell-format-pack-architecture-intermediate" },
     ],
   },
   "bms-window-checker": {
@@ -118,8 +118,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "V_pack,min = S * V_cell,min, V_pack,max = S * V_cell,max",
     component: BmsVoltageWindowCalculator,
     related: [
-      { title: "ISO 26262 Battery Safety Goals for BMS", href: "/blog/iso26262-battery-safety-goals-bms" },
-      { title: "UN ECE R100 Pack Safety Requirements", href: "/blog/un-ece-r100-pack-level-safety-requirements" },
+      { title: "How a BMS estimates charge, balances cells and protects a pack", href: "/blog/bms-algorithms-soc-balancing-protection-intermediate" },
+      { title: "How a battery management system works", href: "/blog/your-ev-has-a-brain-its-called-the-bms" },
     ],
   },
   "ev-vs-petrol": {
@@ -128,8 +128,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "Annual saving = ICE fuel cost + ICE maintenance - EV charging cost - EV maintenance. Break-even = price premium / annual saving",
     component: EvVsPetrolCalculator,
     related: [
-      { title: "BMS Algorithms: SOC, Balancing, and Protection", href: "/blog/bms-algorithms-soc-balancing-protection" },
-      { title: "DC Fast Charge Taper Curves 10 to 80", href: "/blog/dc-fast-charge-taper-curves-10-80" },
+      { title: "BMW i4 eDrive40 range across different temperatures", href: "/blog/bmw-i4-edrive40-range-consistency-review" },
+      { title: "AC and DC charging in India explained", href: "/blog/ev-charging-ac-vs-dc-india-explained-basic" },
     ],
   },
   "charging-cost-india": {
@@ -138,8 +138,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "Charging cost = (home kWh × home tariff) + (public kWh × EVSE rate). Per-km cost = total / monthly km",
     component: ChargingCostIndiaCalculator,
     related: [
-      { title: "DC Fast Charge Taper Curves 10 to 80", href: "/blog/dc-fast-charge-taper-curves-10-80" },
-      { title: "Ioniq 5 800V Charging Behavior Review", href: "/blog/ioniq-5-800v-charging-behavior-review" },
+      { title: "AC and DC charging in India explained", href: "/blog/ev-charging-ac-vs-dc-india-explained-basic" },
+      { title: "What makes public charging difficult in India?", href: "/blog/why-indias-public-ev-charging-is-broken-and-what-can-actually-fix-it" },
     ],
   },
   "fame-subsidy": {
@@ -148,8 +148,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "Central subsidy = min(battery kWh × rate/kWh, cap). Net price = on-road price - central - state - road tax waiver",
     component: FameSubsidyCalculator,
     related: [
-      { title: "BMS Algorithms: SOC, Balancing, and Protection", href: "/blog/bms-algorithms-soc-balancing-protection" },
-      { title: "LFP vs NMC DCIR Rise Cycle Aging", href: "/blog/lfp-vs-nmc-dcir-rise-cycle-aging" },
+      { title: "What makes public charging difficult in India?", href: "/blog/why-indias-public-ev-charging-is-broken-and-what-can-actually-fix-it" },
+      { title: "NMC or LFP for commercial EV battery packs?", href: "/blog/nmc-vs-lfp-commercial-ev-pack-engineering" },
     ],
   },
   "ev-solar": {
@@ -158,8 +158,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "Required kWp = EV annual kWh / (peak sun hours × 365 × system efficiency). Payback = net cost / (annual generation × tariff)",
     component: EvSolarCalculator,
     related: [
-      { title: "Battery Preconditioning Time Benefit", href: "/blog/battery-preconditioning-time-benefit" },
-      { title: "Winter Range Loss Heat Pump vs PTC", href: "/blog/winter-range-loss-heat-pump-vs-ptc" },
+      { title: "AC and DC charging in India explained", href: "/blog/ev-charging-ac-vs-dc-india-explained-basic" },
+      { title: "Calendar aging and cycle aging compared", href: "/blog/calendar-aging-vs-cycle-aging-ev-battery-intermediate" },
     ],
   },
   "battery-health": {
@@ -168,8 +168,8 @@ const calculators: Record<string, CalculatorSpec> = {
     equation: "SOH = current capacity / original capacity × 100%. Degradation per cycle increases with temperature (Arrhenius-inspired) and DC fast charge frequency.",
     component: BatteryHealthCalculator,
     related: [
-      { title: "LFP vs NMC DCIR Rise Cycle Aging", href: "/blog/lfp-vs-nmc-dcir-rise-cycle-aging" },
-      { title: "OCV SOC Hysteresis Modeling for LFP Cells", href: "/blog/ocv-soc-hysteresis-modeling-lfp-cells" },
+      { title: "Calendar aging and cycle aging compared", href: "/blog/calendar-aging-vs-cycle-aging-ev-battery-intermediate" },
+      { title: "Why EV batteries lose capacity over time", href: "/blog/ev-battery-aging-degradation-why-batteries-wear-out-basic" },
     ],
   },
 };
