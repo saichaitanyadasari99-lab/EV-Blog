@@ -172,6 +172,7 @@ export default async function HomePage() {
             View all →
           </Link>
         </div>
+        <Link className="ep-resource" href="/resources/battery-loss">Free Excel worksheet · Why two 125 A averages can give different losses →</Link>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-16">
           {[
             { name: "Pack Designer",  slug: "pack-size",       cat: "Pack Design",     desc: "Cell count, SxP layout & density" },

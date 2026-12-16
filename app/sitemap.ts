@@ -60,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticPages,
+    { url: `${baseUrl}/resources/battery-loss`, changeFrequency: "monthly", priority: 0.85 },
     ...calculatorPages,
     ...categoryPages,
     ...blogPages,

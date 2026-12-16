@@ -1,3 +1,4 @@
+import { BriefBox } from "@/components/BriefBox";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublishedPostBySlug, getPublishedPosts } from "@/lib/posts";
@@ -282,6 +283,8 @@ export default async function BlogPostPage({ params }: Params) {
         <section data-article-body aria-label="Article content">
           <ArticleContent html={cleanHtml} quizzes={quizzes} />
         </section>
+
+        <BriefBox placement="article" />
 
         {/* Article footer tags */}
         {postTags.length > 0 && (

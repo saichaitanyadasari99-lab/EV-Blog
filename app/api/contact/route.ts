@@ -14,6 +14,8 @@ type Payload = {
   subject?: string;
   message?: string;
   intent?: string;
+  placement?: string;
+  channel?: string;
 };
 
 function isValidEmail(email: string) {
@@ -109,11 +111,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Valid email required." }, { status: 400 });
     }
     
-    // Try INSERT first
+    // Store only known campaign codes and signup surfaces, never arbitrary URL data.
+    const placement = ["article","calculator","worksheet"].find(v => v === body.placement) ?? "home";
+    const channel = ["reader","worksheet","student_team","community","newsletter"].find(v => v === body.channel);
+    const source = placement === "home" && !channel ? "website-subscribe" :
+      ["website-subscribe",placement,channel].filter(Boolean).join(":");
     const { error } = await supabase.from("newsletter_subscribers").insert({
       email,
       full_name: name || "Subscriber",
-      source: "website-subscribe",
+      source,
       opted_in: true,
     });
     

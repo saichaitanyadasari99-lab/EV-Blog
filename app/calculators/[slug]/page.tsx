@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+import { BriefBox } from "@/components/BriefBox";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
@@ -239,7 +240,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meta = CALC_META[slug];
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.evpulse.co.in";
   return {
-    title: calc.title,
+    title: slug === "bus-bar" ? "EV Busbar Calculator | Copper vs Aluminium Power Loss" : calc.title,
     description: meta?.description || calc.description,
     keywords: meta?.keywords || "EV battery calculator, engineering tool",
     alternates: { canonical: `${baseUrl}/calculators/${slug}` },
@@ -344,6 +345,7 @@ export default async function CalculatorPage({ params }: Props) {
         <Component />
       </section>
 
+      <BriefBox placement="calculator" />
       <section className="panel calc-related">
         <h2>Related Blogs</h2>
         <div className="calc-related-grid">

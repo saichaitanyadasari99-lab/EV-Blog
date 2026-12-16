@@ -1,8 +1,9 @@
 "use client";
 
+import { ShareWorksheet } from "./ShareWorksheet";
 import { useState } from "react";
 
-export function NewsletterForm({ compact = false }: { compact?: boolean }) {
+export function NewsletterForm({ compact = false, placement = "home" }: { compact?: boolean; placement?: "home" | "article" | "calculator" | "worksheet" }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -26,7 +27,8 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           name: "Newsletter Subscriber",
           email: email.trim(),
           subject: "Newsletter Subscription",
-          message: "Subscribed via homepage form",
+          placement,
+          channel: new URLSearchParams(window.location.search).get("utm_source"),
           intent: "subscribe",
         }),
       });
@@ -54,6 +56,12 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     }
   };
 
+  if (status === "success") return <div className="ep-success">
+    <p role="status">{message}</p>
+    <p>Know someone comparing battery losses? Share the free Excel worksheet.</p>
+    <ShareWorksheet />
+  </div>;
+
   if (compact) {
     return (
       <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -62,7 +70,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           placeholder="your@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          disabled={status === "loading" || status === "success"}
+          disabled={status === "loading"}
           style={{
             background: "rgba(255,255,255,0.15)",
             border: "1px solid rgba(255,255,255,0.25)",
@@ -76,7 +84,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
         />
         <button 
           type="submit" 
-          disabled={status === "loading" || status === "success"}
+          disabled={status === "loading"}
           style={{
             background: "#fff",
             border: "none",
@@ -91,7 +99,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
             padding: "0 16px",
           }}
         >
-          {status === "loading" ? "..." : status === "success" ? "Done" : "Subscribe"}
+          {status === "loading" ? "..." : "Subscribe"}
         </button>
         {message && (
           <span role="status" style={{ color: status === "error" ? "var(--red)" : "var(--green)", fontSize: "12px" }}>
@@ -109,13 +117,13 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
         placeholder="your@email.com"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        disabled={status === "loading" || status === "success"}
+        disabled={status === "loading"}
       />
       <button 
         type="submit" 
-        disabled={status === "loading" || status === "success"}
+        disabled={status === "loading"}
       >
-        {status === "loading" ? "..." : status === "success" ? "Done" : "Subscribe"}
+        {status === "loading" ? "..." : "Subscribe"}
       </button>
       {message && (
         <span role="status" style={{ color: status === "error" ? "var(--red)" : "var(--green)", fontSize: "12px", gridColumn: "1 / -1" }}>

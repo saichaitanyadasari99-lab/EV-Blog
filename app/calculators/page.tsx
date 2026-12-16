@@ -118,6 +118,7 @@ export default function CalculatorsPage() {
       </section>
 
       {/* ── India Tools ────────────────────────────────────────── */}
+      <Link className="ep-resource" href="/resources/battery-loss">Free Excel worksheet · Compare pulsed and steady current losses →</Link>
       <section className="calc-grid" style={{ marginBottom: "48px" }}>
         <div className="calc-section-header">
           <div className="calc-section-title">🇮🇳 India Tools</div>

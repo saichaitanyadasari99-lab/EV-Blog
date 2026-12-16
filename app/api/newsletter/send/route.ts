@@ -457,9 +457,8 @@ function getEmailHtml(posts: Post[], unsubUrl: string) {
               </tr>
             </table>
             <p style="margin:0 0 4px 0; font-size:11px; color:#9ca3af; font-family:${fp};">
-              <a href="${unsubUrl}" style="color:#9ca3af; text-decoration:underline;">Unsubscribe</a>
-              &nbsp;&nbsp;·&nbsp;&nbsp;
-              <a href="${unsubUrl}" style="color:#9ca3af; text-decoration:underline;">Manage preferences</a>
+              <a href="${BASE_URL}/resources/battery-loss?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=duty_cycle" style="color:#076576">Free Excel battery loss worksheet</a><br/>
+              <a href="${unsubUrl}" style="color:#9ca3af; text-decoration:underline;">Request unsubscribe by email</a> · Send from your subscribed address
             </p>
             <p style="margin:0 0 18px 0; font-size:10px; color:#d1d5db; font-family:${fp};">© 2026 EVPulse. All rights reserved.</p>
             <a href="${BASE_URL}" target="_blank" style="font-size:15px; font-weight:800; color:#374151; letter-spacing:-0.02em; font-family:${fp}; text-decoration:none;">⚡ EVPulse</a>
@@ -516,7 +515,7 @@ export async function POST(request: NextRequest) {
     const isPreview = url.searchParams.get("preview") === "true";
 
     if (isPreview) {
-      const html = getEmailHtml(posts, `${BASE_URL}/api/newsletter/unsubscribe`);
+      const html = getEmailHtml(posts, "mailto:chaitanya_dasari@evpulse.co.in?subject=Unsubscribe%20from%20EVPulse");
       await sendEmailBrevo(ADMIN_EMAIL, `⚡ PREVIEW: ${posts[0].title}`, html);
       return NextResponse.json({ success: true, sent: 1, preview: true });
     }
@@ -528,7 +527,7 @@ export async function POST(request: NextRequest) {
     if (pos >= subs.length) { pos = 0; await updateQueue(0); }
 
     const batch = subs.slice(pos, Math.min(pos + BATCH_SIZE, subs.length));
-    const html = getEmailHtml(posts, `${BASE_URL}/api/newsletter/unsubscribe`);
+    const html = getEmailHtml(posts, "mailto:chaitanya_dasari@evpulse.co.in?subject=Unsubscribe%20from%20EVPulse");
 
     let sent = 0, failed = 0;
     for (const s of batch) {

@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
 import "./globals.css";
+import "./brief.css";
 import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from "@/lib/schema";
 
 const syne = Syne({
@@ -166,6 +167,9 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        {process.env.VERCEL_ENV === "production" && (
+          <script defer src="/evpulse-measure.js" />
+        )}
         <script src="/evpulse-polls.js" defer></script>
       </body>
     </html>
