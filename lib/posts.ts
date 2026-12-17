@@ -115,11 +115,16 @@ export async function getPublishedPosts() {
 }
 
 export async function getPublishedPostBySlug(slug: string) {
+  // Preserve the published spelling in the sitemap and accept lowercase inbound links.
+  const normalized = slug.trim().toLowerCase();
+  const lookupSlug = normalized === "ioniq-5-800v-charging-behavior-review"
+    ? "ioniq-5-800V-charging-behavior-review"
+    : normalized;
   const supabase = getPublicSupabaseClient();
   const { data, error } = await supabase
     .from("posts")
     .select("*")
-    .eq("slug", slug.trim().toLowerCase())
+    .eq("slug", lookupSlug)
     .eq("published", true)
     .single();
 
