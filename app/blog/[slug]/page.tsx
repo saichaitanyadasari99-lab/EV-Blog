@@ -18,6 +18,53 @@ import "@/styles/article-layout.css";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.evpulse.co.in";
 
+const examples = new Map([
+  ["pmsm-vs-induction-vs-srm-ev-motor-comparison-intermediate", {
+    question: "How much power does a 90% efficient motor lose?",
+    answer: "Suppose the shaft delivers 18 kW. At 90% efficiency the motor draws 18 ÷ 0.90 = 20 kW, losing 2 kW. At 95% efficiency the same shaft output needs 18.95 kW, losing about 0.95 kW. These are illustrative operating points. Inverter and gearbox losses are separate.",
+    href: "/calculators/range-estimator",
+    label: "Explore drivetrain efficiency and range",
+    source: "https://www.energy.gov/sites/prod/files/2014/04/f15/amo_motors_handbook_web.pdf#page=24",
+    reference: "US DOE motor efficiency guide",
+  }],
+  ["ev-charging-types-explained-basic", {
+    question: "Can a 60 kW charger take a 40 kWh EV from 20% to 80% in 24 minutes?",
+    answer: "Assume 40 kWh of usable capacity and a linear energy gauge. The battery needs 40 × (0.80 − 0.20) = 24 kWh. Storing 60 kW on average would take 24 minutes. If the battery stores 40 kW on average, the same stop takes 36 minutes. Charging power can fall as the battery fills, so the charger rating alone cannot predict the stop.",
+    href: "/calculators/charging-time",
+    label: "Estimate your charging time",
+    source: "https://afdc.energy.gov/files/u/publication/Charging-Forward_A-Toolkit-for-Planning-and-Funding-Rural-Electric-Mobility-Infrastructure_Feb2022.pdf#page=11",
+    reference: "Charging Forward, table on charging times",
+  }],
+  ["regenerative-braking-physics-bms-india-traffic-advanced", {
+    question: "Can zero average current still heat a battery?",
+    answer: "Imagine 100 A of discharge for 10 seconds followed by 100 A of regenerative charging for 10 seconds. The net charge transfer is zero. In a fixed 5 mΩ resistance, both directions dissipate 100² × 0.005 = 50 W. Over 20 seconds that adds up to 1,000 J, or about 0.28 Wh of resistive loss.",
+    href: "/resources/battery-loss",
+    label: "Try both current directions in the Excel worksheet",
+    source: "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+    reference: "OpenStax, Electrical Energy and Power",
+  }],
+]);
+
+function WorkedExample({ slug }: { slug: string }) {
+  const example = examples.get(slug);
+  if (!example) return null;
+  return (
+    <aside aria-label="Worked example" style={{ marginBottom: "1.25rem", padding: "1rem", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "8px", lineHeight: 1.6 }}>
+      <details>
+        <summary style={{ cursor: "pointer", fontWeight: 600 }}>
+          <span className="ep-kicker">Worked example</span>{" "}{example.question}
+        </summary>
+        <p style={{ margin: ".75rem 0" }}>{example.answer}</p>
+        <a href={example.href} style={{ textDecoration: "underline" }}>{example.label} →</a>
+        <small style={{ display: "block", marginTop: ".5rem" }}>
+          Method adapted from <a href={example.source} style={{ textDecoration: "underline" }}>{example.reference}</a>
+        </small>
+      </details>
+      <a href="#article-brief" style={{ display: "inline-block", marginTop: ".5rem", textDecoration: "underline" }}>Get a free worked example each week ↓</a>
+    </aside>
+  );
+}
+
 type Params = {
   params: Promise<{ slug: string }>;
 };
@@ -279,12 +326,16 @@ export default async function BlogPostPage({ params }: Params) {
         {/* Mobile TOC (visible below 1200px) */}
         <MobileTOC headings={headings} />
 
+        <WorkedExample slug={post.slug} />
+
         {/* Article body */}
         <section data-article-body aria-label="Article content">
           <ArticleContent html={cleanHtml} quizzes={quizzes} />
         </section>
 
-        <BriefBox placement="article" />
+        <div id="article-brief" style={{ scrollMarginTop: "7rem" }}>
+          <BriefBox placement="article" />
+        </div>
 
         {/* Article footer tags */}
         {postTags.length > 0 && (
