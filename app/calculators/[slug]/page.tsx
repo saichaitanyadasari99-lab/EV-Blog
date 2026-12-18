@@ -345,6 +345,9 @@ export default async function CalculatorPage({ params }: Props) {
         <Component />
       </section>
 
+      <Link className="ep-quiz-invite" href="/ev-quiz?utm_source=ev_tool&amp;utm_medium=onsite&amp;utm_campaign=ev_quiz_01">
+        <strong>Test your EV maths.</strong> Five questions with worked answers
+      </Link>
       <BriefBox placement="calculator" />
       <section className="panel calc-related">
         <h2>Related Blogs</h2>

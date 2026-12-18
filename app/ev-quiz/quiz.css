@@ -1,0 +1,33 @@
+.evq{max-width:760px;margin:auto;padding:clamp(28px,5vw,58px) 18px 90px;line-height:1.6;color:var(--text);font-size:17px}
+.evq-label,.evq-step{font:700 13px/1.5 var(--font-mono,monospace);color:var(--brand-dark);letter-spacing:.055em;text-transform:uppercase}
+.evq h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.045em;font-weight:800;line-height:1.1;margin:10px 0 14px}
+.evq p{margin:8px 0 14px;color:var(--text2)}
+.evq-box{background:var(--surface);border:1px solid var(--border);padding:clamp(17px,4vw,34px);margin:25px 0;border-radius:20px}
+.evq-step,.evq-row,.evq-track,.evq-choice{display:flex;align-items:center;gap:10px}
+.evq-step{justify-content:space-between}
+.evq-track{margin:12px 0 23px;gap:6px}
+.evq-track span{height:5px;background:var(--border);border-radius:6px;flex:1}
+.evq-track .on{background:#0099b8}
+.evq h2{font-weight:720;line-height:1.35;font-size:clamp(20px,3vw,25px);letter-spacing:-.02em;margin:0 0 18px;scroll-margin-top:110px}
+.evq h2:focus{outline:none}
+.evq .evq-score{font:800 56px/1.2 var(--font-sans,sans-serif);margin:6px 0}
+.evq-choice{width:100%;min-height:54px;padding:10px 14px;border:1px solid var(--border);background:var(--bg);margin-top:10px;border-radius:11px;text-align:left;font-weight:600}
+.evq-choice span{display:grid;place-items:center;border-radius:8px;background:var(--surface2);width:30px;height:30px;font-size:14px;flex-shrink:0}
+.evq-choice b{margin-left:auto;font-size:13px}
+.evq-choice:enabled,.evq-action,.evq summary{cursor:pointer}
+.evq-choice:enabled:hover{border-color:var(--brand)}
+.evq-choice.yes{background:#dcf9ef;color:#035640;border-color:#35b888}
+.evq-choice.no{background:#ffede7;color:#92391c;border-color:#e59675}
+.evq-choice:is(.yes,.no) span{background:#ffffffaa}
+.evq-explain{margin:16px 0 0;line-height:1.6;font-size:16px}
+.evq-action{display:inline-block;background:#075764;color:white;padding:12px 18px;font-weight:700;border-radius:10px;margin-top:18px;font-size:16px}
+.evq .evq-action:hover{background:#03434d;color:white}
+.evq-action.alt{color:var(--text);background:var(--surface2);border:1px solid var(--border)}
+.evq-row{flex-wrap:wrap;row-gap:0}
+.evq textarea{display:block;width:100%;padding:10px;margin-top:10px}
+.evq summary{font-weight:650}
+.evq-more a{text-decoration:underline;text-underline-offset:4px}
+.evq-more li{margin-top:9px}
+.evq .evq-signup{padding:20px;background:var(--bg)}
+.evq .evq-signup h2{margin:8px 0}
+[data-theme=dark] :is(.evq-label,.evq-step){color:#78dced}

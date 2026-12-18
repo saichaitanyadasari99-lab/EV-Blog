@@ -112,8 +112,8 @@ export async function POST(request: Request) {
     }
     
     // Store only known campaign codes and signup surfaces, never arbitrary URL data.
-    const placement = ["article","calculator","worksheet"].find(v => v === body.placement) ?? "home";
-    const channel = ["rss","reader","worksheet","student_team","community","newsletter"].find(v => v === body.channel);
+    const placement = ["article","calculator","worksheet","quiz"].find(v => v === body.placement) ?? "home";
+    const channel = ["rss","reader","worksheet","student_team","community","newsletter","whatsapp","ev_article","ev_home","ev_tool"].find(v => v === body.channel);
     const source = placement === "home" && !channel ? "website-subscribe" :
       ["website-subscribe",placement,channel].filter(Boolean).join(":");
     const { error } = await supabase.from("newsletter_subscribers").insert({

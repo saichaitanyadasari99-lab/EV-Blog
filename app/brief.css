@@ -21,3 +21,8 @@
 .ep-brief .nl-form-stack input[type=email]{font-size:16px}
 .ep-success{font-size:15px;line-height:1.5}
 [data-theme=dark] :is(.ep-work a:not(.ep-download),.ep-brief a,.ep-kicker,.ep-copy){color:#60d4e8}
+
+.ep-quiz-invite{display:block;margin:14px 0 22px;padding:11px 16px;border-radius:10px;background:var(--brand-bg);color:var(--text);border:1px solid var(--border);font-size:16px;line-height:1.55}
+.ep-quiz-invite strong{color:var(--brand-dark)}
+.ep-quiz-invite:hover{text-decoration:underline;text-underline-offset:3px}
+[data-theme=dark] .ep-quiz-invite strong{color:#78dced}

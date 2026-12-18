@@ -328,6 +328,10 @@ export default async function BlogPostPage({ params }: Params) {
 
         <WorkedExample slug={post.slug} />
 
+        <a className="ep-quiz-invite" href="/ev-quiz?utm_source=ev_article&amp;utm_medium=onsite&amp;utm_campaign=ev_quiz_01">
+          <strong>Can you score 5/5?</strong> Try the two-minute EV battery and charging quiz
+        </a>
+
         {/* Article body */}
         <section data-article-body aria-label="Article content">
           <ArticleContent html={cleanHtml} quizzes={quizzes} />

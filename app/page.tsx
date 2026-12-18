@@ -50,8 +50,8 @@ export default async function HomePage() {
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
               <a href="#newsletter" className="btn-primary">Get the free weekly brief</a>
-              <Link href="/blogs" className="btn-outline">
-                Explore Articles
+              <Link href="/ev-quiz?utm_source=ev_home&amp;utm_medium=onsite&amp;utm_campaign=ev_quiz_01" className="btn-outline">
+                Take the 2-minute EV quiz
               </Link>
               <Link href="/calculators" className="btn-outline">
                 Try Calculators

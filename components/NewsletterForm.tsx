@@ -3,7 +3,7 @@
 import { ShareWorksheet } from "./ShareWorksheet";
 import { useState } from "react";
 
-export function NewsletterForm({ compact = false, placement = "home" }: { compact?: boolean; placement?: "home" | "article" | "calculator" | "worksheet" }) {
+export function NewsletterForm({ compact = false, placement = "home" }: { compact?: boolean; placement?: "home" | "article" | "calculator" | "worksheet" | "quiz" }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -58,8 +58,8 @@ export function NewsletterForm({ compact = false, placement = "home" }: { compac
 
   if (status === "success") return <div className="ep-success">
     <p role="status">{message}</p>
-    <p>Know someone comparing battery losses? Share the free Excel worksheet.</p>
-    <ShareWorksheet />
+    {placement !== "quiz" && <><p>Know someone comparing battery losses? Share the free Excel worksheet.</p>
+    <ShareWorksheet /></>}
   </div>;
 
   if (compact) {

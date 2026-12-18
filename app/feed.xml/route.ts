@@ -24,6 +24,11 @@ export async function GET() {
     '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
     '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
     '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    '<item><title>Can you score 5/5 on EV batteries and charging?</title>'+
+    '<link>'+base+'/ev-quiz?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ev_quiz_01</link>'+
+    '<guid isPermaLink="true">'+base+'/ev-quiz</guid>'+
+    '<pubDate>Fri, 18 Dec 2026 01:23:00 GMT</pubDate>'+
+    '<description>Try five engineering questions in two minutes, see the worked answers and challenge a friend. No signup required.</description></item>'+
     items.join("\n")+'</channel></rss>';
   return new Response(feed,{headers:{"Content-Type":"application/rss+xml; charset=utf-8","Cache-Control":"public, max-age=300, s-maxage=900, stale-while-revalidate=300"}});
 }
