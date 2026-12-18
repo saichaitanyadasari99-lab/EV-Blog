@@ -1,3 +1,4 @@
+import { QuizInvite } from "@/components/QuizInvite";
 import { BriefBox } from "@/components/BriefBox";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -331,6 +332,8 @@ export default async function BlogPostPage({ params }: Params) {
         <a className="ep-quiz-invite" href="/ev-quiz?utm_source=ev_article&amp;utm_medium=onsite&amp;utm_campaign=ev_quiz_01">
           <strong>Can you score 5/5?</strong> Try the two-minute EV battery and charging quiz
         </a>
+
+        <QuizInvite />
 
         {/* Article body */}
         <section data-article-body aria-label="Article content">
