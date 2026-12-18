@@ -53,9 +53,9 @@ export function Quiz(){
         </div>
         <div role="status">{copy==="copied"?"Challenge copied.":copy==="manual"?<textarea readOnly aria-label="Copy the challenge" value={message} onFocus={e=>e.target.select()}/>:null}</div>
         <div className="evq-signup ep-brief">
-          <div><strong className="ep-kicker">Free weekly email</strong>
+          <div><strong className="ep-kicker">Free newsletter</strong>
           <h2>Keep testing your EV maths</h2>
-          <p>Get one worked battery problem and a practical tool each week. Enter your email to join the EVPulse Weekly Brief.</p></div>
+          <p>Sign up for the EVPulse Weekly Brief for more worked examples and practical tools on batteries and charging.</p></div>
           <NewsletterForm placement="quiz"/>
         </div>
         <details><summary>Review all five solutions</summary>
