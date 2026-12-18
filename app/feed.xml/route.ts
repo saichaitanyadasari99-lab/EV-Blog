@@ -24,6 +24,11 @@ export async function GET() {
     '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
     '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
     '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    '<item><title>EV student team exercise: find the missing two percentage points</title>'+
+    '<link>'+base+'/resources/bms-team-challenge?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ev_quiz_01</link>'+
+    '<guid isPermaLink="true">'+base+'/resources/bms-team-challenge</guid>'+
+    '<pubDate>Fri, 18 Dec 2026 02:33:00 GMT</pubDate>'+
+    '<description>Use two current logs to find a battery gauge error in pairs. Print a one-page challenge for your team, then check the worked answer online.</description></item>'+
     '<item><title>Can you score 5/5 on EV batteries and charging?</title>'+
     '<link>'+base+'/ev-quiz?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ev_quiz_01</link>'+
     '<guid isPermaLink="true">'+base+'/ev-quiz</guid>'+
