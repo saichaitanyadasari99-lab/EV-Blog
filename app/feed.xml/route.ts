@@ -19,11 +19,21 @@ export async function GET() {
       (Number.isFinite(date.getTime()) ? "<pubDate>"+date.toUTCString()+"</pubDate>" : "")+
       "<description>"+xml(summary)+"</description></item>";
   });
+  const chartUrl = base + "/ev-home-charging-cost-india-100-km.png";
   const feed = '<?xml version="1.0" encoding="UTF-8"?>'+
-    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'+
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel>'+
     '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
     '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
     '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    '<item><title>What does 100 km cost when you charge an EV at home in India?</title>'+
+    '<link>'+base+'/calculators/charging-cost-india?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=home_cost_01</link>'+
+    '<guid isPermaLink="true">'+base+'/calculators/charging-cost-india</guid>'+
+    '<pubDate>Sat, 19 Dec 2026 02:41:50 GMT</pubDate>'+
+    '<description><![CDATA[<p>If your EV uses 18 kWh over 100 km, how many units will your meter record? '+
+    'Assume 90% charging efficiency. The meter records 18 ÷ 0.90 = 20 units. At an illustrative ₹8 per unit, that is ₹160 per 100 km, excluding fixed fees.</p>'+
+    '<p>Try your own rate in the calculator or <a href="'+base+'/ev-quiz?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ev_quiz_01">take the five-question EV quiz</a>.</p>]]></description>'+
+    '<enclosure url="'+chartUrl+'" length="47360" type="image/png"/>'+
+    '<media:content url="'+chartUrl+'" type="image/png" medium="image" width="1080" height="1350"/></item>'+
     '<item><title>EV student team exercise: find the missing two percentage points</title>'+
     '<link>'+base+'/resources/bms-team-challenge?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ev_quiz_01</link>'+
     '<guid isPermaLink="true">'+base+'/resources/bms-team-challenge</guid>'+
