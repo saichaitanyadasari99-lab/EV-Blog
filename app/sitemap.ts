@@ -39,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const calculatorPages: MetadataRoute.Sitemap = CALCULATOR_SLUGS.map((slug) => ({
     url: `${baseUrl}/calculators/${slug}`,
+    ...(slug === "charging-cost-india" ? { images: [`${baseUrl}/ev-home-charging-cost-india-100-km.png`] } : {}),
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.8,

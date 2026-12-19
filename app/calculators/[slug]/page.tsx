@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BriefBox } from "@/components/BriefBox";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -349,6 +350,22 @@ export default async function CalculatorPage({ params }: Props) {
         <strong>Test your EV maths.</strong> Five questions with worked answers
       </Link>
       <BriefBox placement="calculator" />
+      {slug === "charging-cost-india" && (
+        <section className="panel" aria-labelledby="home-charging-example" style={{ marginBlock: "2rem" }}>
+          <h2 id="home-charging-example">How much does it cost to charge an EV for 100 km at home?</h2>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", marginTop: 16 }}>
+            <div style={{ flex: "1 1 300px", lineHeight: 1.65 }}>
+              <p>Suppose your EV uses 18 kWh from the battery over 100 km. If 90% of the energy drawn at home reaches the battery, replacing that energy takes 18 ÷ 0.90 = 20 kWh at the meter.</p>
+              <p style={{ marginBlock: 16 }}>At an illustrative ₹8 per unit, 20 units cost ₹160, or <strong>₹1.60 per km</strong>. Fixed fees are excluded. Substitute your own electricity rate and consumption.</p>
+              <p>If you already measured the energy at the wall, multiply those units directly by your tariff. Dividing by efficiency again would double-count <a href="https://www.energy.gov/cmei/vehicles/articles/fotw-1045-september-3-2018-77-82-energy-put-electric-car-used-move-car-down" style={{ textDecoration: "underline" }}>charging losses</a>.</p>
+              <a className="ep-download" style={{ marginTop: 16 }} href="/ev-home-charging-cost-india-100-km.png" download>Download the 100 km cost chart (PNG)</a>
+            </div>
+            <Image src="/ev-home-charging-cost-india-100-km.png" unoptimized width={1080} height={1350}
+              style={{ width: "min(100%, 400px)", height: "auto", marginInline: "auto" }}
+              alt="Home EV charging cost in India for 100 km. Of 20 kWh billed, 18 kWh are stored and 2 kWh are lost. At ₹8 per unit the trip costs ₹160." />
+          </div>
+        </section>
+      )}
       <section className="panel calc-related">
         <h2>Related Blogs</h2>
         <div className="calc-related-grid">
