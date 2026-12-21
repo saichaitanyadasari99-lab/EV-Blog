@@ -90,6 +90,8 @@ body:has(.bms-lab),main:has(.bms-lab),.bms-lab{margin:0!important;padding:0!impo
         <div className="lab-label">EVPulse data lab · 20 December 2026 · v1</div>
         <h2 id="dataset-title">{dataset.name}</h2>
         <p>Two teammates use the same meter log. One calculates 46.4% remaining and the other gets 64%. Can you find the spreadsheet mistake?</p>
+        <p><a className="download" href="/evpulse-bms-current-lab.xlsx" download>Download the Excel team lab</a></p>
+        <p>Open the Team lab tab and change the amber offset cell from +0.5 A to zero. Pass the file to a teammate and ask them to reverse the error. The workbook includes a quiz link and a QR code for printed copies.</p>
         <a className="download" href="/evpulse-bms-current-offset-v1.csv" download>Download free CSV · 60 rows</a>
         <p>This synthetic log expands the three phases above. It contains no vehicle measurements. Each row gives the start and duration in seconds, the phase and two interval-average currents in amps. Discharge is positive. Charging is negative.</p>
         <p>The log records driving every 60 seconds, rest every 600 seconds and charging every 75 seconds. Check that column B totals 7,200 seconds. Keep the starting charge at 40 Ah and the capacity at 50 Ah.</p>

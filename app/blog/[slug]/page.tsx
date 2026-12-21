@@ -19,6 +19,14 @@ import "@/styles/article-layout.css";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.evpulse.co.in";
 
+const currentLabArticles = new Set([
+  "ev-battery-percentage-wrong-coulomb-counting-explained-beginners",
+  "coulomb-counting-drift-soc-error-bms-intermediate",
+  "coulomb-counting-ocv-kalman-filter-bms-soc-architecture-expert",
+  "soc-estimation-error-budget-ekf-implementation-indian-bms-master",
+  "bms-algorithms-soc-balancing-protection-intermediate",
+]);
+
 const examples = new Map([
   ["pmsm-vs-induction-vs-srm-ev-motor-comparison-intermediate", {
     question: "How much power does a 90% efficient motor lose?",
@@ -334,6 +342,16 @@ export default async function BlogPostPage({ params }: Params) {
         </a>
 
         <QuizInvite />
+
+        {currentLabArticles.has(post.slug) && (
+          <aside aria-label="Battery team exercise" style={{ marginBottom: "1.25rem", lineHeight: 1.6 }}>
+            <strong>Can your team explain a two-point battery gauge error?</strong>
+            <p>Pair up and compare 60 simulated readings. Change the sensor offset in Excel, then pass the workbook to a teammate. The quiz is inside.</p>
+            <a href="/evpulse-bms-current-lab.xlsx" download style={{ textDecoration: "underline" }}>Download the free Excel lab</a>
+            {" · "}
+            <a href="/resources/bms-team-challenge#dataset" style={{ textDecoration: "underline" }}>Use the CSV and worked answer</a>
+          </aside>
+        )}
 
         {/* Article body */}
         <section data-article-body aria-label="Article content">

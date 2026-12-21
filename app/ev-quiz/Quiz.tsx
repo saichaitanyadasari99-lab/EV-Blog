@@ -54,8 +54,9 @@ export function Quiz(){
         <div role="status">{copy==="copied"?"Challenge copied.":copy==="manual"?<textarea readOnly aria-label="Copy the challenge" value={message} onFocus={e=>e.target.select()}/>:null}</div>
         <div className="evq-signup ep-brief">
           <div><strong className="ep-kicker">Free newsletter</strong>
-          <h2>Keep testing your EV maths</h2>
-          <p>Sign up for the EVPulse Weekly Brief for more worked examples and practical tools on batteries and charging.</p></div>
+          <h2>Get one worked EV problem each week</h2>
+          <p>Try the <a href="/evpulse-bms-current-lab.xlsx" download style={{ textDecoration: "underline" }}>free Excel lab on sensor drift</a>. Change the current sensor offset and see how the battery gauge drifts. No email needed for the file.</p>
+          <p>Subscribe to the EVPulse Weekly Brief for more worked examples and tools.</p></div>
           <NewsletterForm placement="quiz"/>
         </div>
         <details><summary>Review all five solutions</summary>
