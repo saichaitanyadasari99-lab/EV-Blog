@@ -21,11 +21,18 @@ const dataset = {
   version: "1",
   isAccessibleForFree: true,
   variableMeasured: ["Interval start (s)", "Interval duration (s)", "Phase", "Meter current (A)", "BMS current (A)"],
-  distribution: {
-    "@type": "DataDownload",
-    encodingFormat: "text/csv",
-    contentUrl: "https://www.evpulse.co.in/evpulse-bms-current-offset-v1.csv",
-  },
+  distribution: [
+    {
+      "@type": "DataDownload",
+      encodingFormat: "text/csv",
+      contentUrl: "https://www.evpulse.co.in/evpulse-bms-current-offset-v1.csv",
+    },
+    {
+      "@type": "DataDownload",
+      encodingFormat: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      contentUrl: "https://www.evpulse.co.in/evpulse-bms-current-lab.xlsx",
+    },
+  ],
 };
 
 export default function TeamChallenge() {

@@ -20,11 +20,21 @@ export async function GET() {
       "<description>"+xml(summary)+"</description></item>";
   });
   const chartUrl = base + "/ev-home-charging-cost-india-100-km.png";
+  const workbook = base + "/evpulse-bms-current-lab.xlsx";
   const feed = '<?xml version="1.0" encoding="UTF-8"?>'+
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel>'+
     '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
     '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
     '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    '<item><title>Excel lab for EV teams: can a sensor error make a battery look fuller?</title>'+
+    '<link>'+base+'/resources/bms-team-challenge?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=bms_excel_01#dataset</link>'+
+    '<guid isPermaLink="false">evpulse.co.in/bms-excel-lab/offset-sign-v1</guid>'+
+    '<pubDate>Mon, 21 Dec 2026 14:30:00 GMT</pubDate>'+
+    '<description><![CDATA[<p>Split into pairs. One person predicts the final charge while the other opens the '+
+    '<a href="'+workbook+'">Excel workbook</a> and sets cell G6 on the Team lab sheet to +0.25 A, then to −0.25 A.</p>'+
+    '<p>In this simulation the meter finishes at 64%. A constant 0.25 A offset over two hours changes the count by 0.5 Ah, or one percentage point on a 50 Ah pack. Positive current means discharge. The gauge should read 63% with the positive offset and 65% with the negative one.</p>'+
+    '<p>Swap roles and <a href="'+base+'/ev-quiz?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ev_quiz_01">try the five-question EV quiz</a>. No email required.</p>]]></description>'+
+    '<enclosure url="'+workbook+'" length="15282" type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/></item>'+
     '<item><title>What does 100 km cost when you charge an EV at home in India?</title>'+
     '<link>'+base+'/calculators/charging-cost-india?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=home_cost_01</link>'+
     '<guid isPermaLink="true">'+base+'/calculators/charging-cost-india</guid>'+
