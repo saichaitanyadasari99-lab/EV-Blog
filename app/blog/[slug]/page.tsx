@@ -335,6 +335,13 @@ export default async function BlogPostPage({ params }: Params) {
         {/* Mobile TOC (visible below 1200px) */}
         <MobileTOC headings={headings} />
 
+        {post.slug === "calendar-aging-vs-cycle-aging-ev-battery-intermediate" && (
+          <aside aria-label="Equivalent full cycles worksheet" style={{ marginBottom: "1.25rem", lineHeight: 1.6 }}>
+            <strong>Do four recharges mean four battery cycles?</strong>
+            <p>Compare two simulated 100 Ah packs. One takes four 25 Ah top-ups, the other takes two 50 Ah top-ups. Work out the equivalent full cycles and decide whether you can tell which pack aged faster.</p>
+            <a href="/ev-battery-equivalent-full-cycles-worksheet.pdf" style={{ textDecoration: "underline" }}>Open the free one-page worksheet and answer key (PDF)</a>
+          </aside>
+        )}
         <WorkedExample slug={post.slug} />
 
         <a className="ep-quiz-invite" href="/ev-quiz?utm_source=ev_article&amp;utm_medium=onsite&amp;utm_campaign=ev_quiz_01">
