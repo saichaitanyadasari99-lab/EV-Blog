@@ -20,12 +20,21 @@ export async function GET() {
       "<description>"+xml(summary)+"</description></item>";
   });
   const chartUrl = base + "/ev-home-charging-cost-india-100-km.png";
+  const sheet = base + "/ev-battery-equivalent-full-cycles-worksheet.pdf";
   const workbook = base + "/evpulse-bms-current-lab.xlsx";
   const feed = '<?xml version="1.0" encoding="UTF-8"?>'+
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel>'+
     '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
     '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
     '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    '<item><title>Battery club worksheet: can a round trip end at the same charge and still count as cycling?</title>'+
+    '<link>'+base+'/blog/calendar-aging-vs-cycle-aging-ev-battery-intermediate?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=efc_sheet_01</link>'+
+    '<guid isPermaLink="false">evpulse.co.in/worksheets/equivalent-full-cycles-v1</guid>'+
+    '<pubDate>Tue, 22 Dec 2026 14:29:00 GMT</pubDate>'+
+    '<description><![CDATA[<p>Before handing out the <a href="'+sheet+'">one-page PDF with answers</a>, ask your group to vote. A simulated 100 Ah pack delivers 30 Ah, takes back 10 Ah through braking and accepts 20 Ah from a charger. Did it complete zero, 0.3 or one equivalent full cycle?</p>'+
+    '<p>The net change is zero, but 60 Ah moved in total. Count both directions as positive and divide by twice the rated capacity. That gives (30 + 10 + 20) / (2 × 100) = 0.3 equivalent full cycles. This measures charge throughput. It cannot tell you how much capacity the pack lost.</p>'+
+    '<p>Now compare the two logs on the sheet in pairs, then <a href="'+base+'/ev-quiz?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ev_quiz_01&amp;utm_content=efc_sheet">try the five-question EV quiz</a>. No email required.</p>]]></description>'+
+    '<enclosure url="'+sheet+'" length="8007" type="application/pdf"/></item>'+
     '<item><title>Excel lab for EV teams: can a sensor error make a battery look fuller?</title>'+
     '<link>'+base+'/resources/bms-team-challenge?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=bms_excel_01#dataset</link>'+
     '<guid isPermaLink="false">evpulse.co.in/bms-excel-lab/offset-sign-v1</guid>'+
