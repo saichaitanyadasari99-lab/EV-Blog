@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV charging time quiz | 7.2 kW wallbox vs 3.6 kW car | EVPulse</title>
+<meta name="description" content="Can a 7.2 kW wallbox charge twice as fast? Try a two-round EV charging time problem with worked answers. Free offline classroom activity for EV clubs.">
+<link rel="canonical" href="https://www.evpulse.co.in/ev-ac-charging-time-challenge.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#112f35;font:17px/1.48 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:24px 18px 48px}header,footer,.next{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+a,summary{color:#006551;font-weight:700;text-underline-offset:3px}header a:first-child{font-size:23px;text-decoration:none;letter-spacing:-1px}header,footer,small{font-size:14px}
+article{background:white;border:1px solid #cbded9;padding:clamp(18px,4vw,36px);border-radius:20px;margin:18px 0}
+.k{font:bold 13px/1.5 monospace;color:#03644e;letter-spacing:.07em}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.09;letter-spacing:-.035em;margin:10px 0}
+p{margin:12px 0}.ratings{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:20px 0}
+.ratings div{padding:14px 6px;background:#e2f5ed;text-align:center;font-size:14px}.ratings div:nth-child(2){background:#ffefcd}
+b{display:block;font-size:clamp(16px,3.5vw,26px);letter-spacing:-.03em}
+fieldset{margin:0;padding:0;border:none;min-width:0}legend{font-weight:700;padding:0;margin-bottom:12px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}label{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;border:2px solid #a6bbb8;border-radius:10px;cursor:pointer;font-weight:700;font-size:16px}
+input{accent-color:#006551;margin:0}label:has(:checked){background:#e2f5ed;border-color:#006551}label:focus-within{outline:3px solid #186bc7;outline-offset:1px}
+.feedback p{display:none;padding:10px 14px;background:#fff4d9;border-radius:8px}
+fieldset:has(#a:checked) .a,fieldset:has(#b:checked) .b,fieldset:has(#c:checked) .c{display:block}.feedback .c{background:#e2f5ed}
+details{border-top:1px solid #d8e4e2;margin-top:16px;padding-top:14px}summary{cursor:pointer}
+.next{padding:0 12px;flex-wrap:nowrap}.next img{width:159px;image-rendering:pixelated;display:block}
+footer{margin-top:18px;border-top:1px solid #a6bbb8;padding-top:16px}
+@media(max-width:535px){.next{flex-direction:column;align-items:flex-start;gap:2px}.ratings div{font-size:12px}label{font-size:14px}.choices{gap:4px}}
+@media print{body{background:white;font-size:14px}main{padding:0}article{padding:16px}.next img{width:120px}header a[download]{display:none}}
+</style></head>
+<body><main>
+<header><a href="https://www.evpulse.co.in/">EVPulse</a><a href="https://www.evpulse.co.in/ev-ac-charging-time-challenge.html" download>Save offline (.html)</a></header>
+<article>
+<div class="k">EV CLUB &nbsp; / &nbsp; TWO ROUNDS &nbsp; / &nbsp; 3 MIN</div>
+<h1>Will a bigger wallbox halve your charging time?</h1>
+<p>Your team has to store <strong>6.48 kWh</strong> in a car battery before a test drive. The AC wallbox can supply 7.2 kW, but the car can draw only 3.6 kW. Assume steady charging at the highest possible rate and 90% efficiency from wall to battery.</p>
+<div class="ratings"><div>AC wallbox<b>7.2 kW</b></div><div>Car AC limit<b>3.6 kW</b></div><div>Efficiency<b>90%</b></div></div>
+<fieldset><legend>1. Vote first. How long will the car need?</legend>
+<div class="choices"><label><input id="a" name="vote" type="radio">60 min</label><label><input id="b" name="vote" type="radio">108 min</label><label><input id="c" name="vote" type="radio">120 min</label></div>
+<div class="feedback" aria-live="polite"><p class="a">That assumes the car can draw all 7.2 kW. Check the car’s AC limit.</p><p class="b">That would work at 100% efficiency. How much of each kWh reaches the battery?</p><p class="c">Correct. The battery gains 3.24 kWh each hour, so it needs two hours.</p></div></fieldset>
+<details><summary>Show the calculation</summary><p>The lower AC limit wins. The car draws 3.6 kW and stores energy at 3.6 × 0.90 = <strong>3.24 kW</strong>. Time = 6.48 kWh ÷ 3.24 kW = 2 hours, or 120 minutes.</p><p>The wall supplies 7.2 kWh over those two hours. Of that, 0.72 kWh is lost. Real charging power and efficiency can vary.</p></details>
+<details><summary>2. What if only the wallbox rating doubles to 14.4 kW?</summary><p>Still 120 minutes. The car remains limited to 3.6 kW. To reach 60 minutes under these assumptions, keep the original wallbox and use a car that can accept 7.2 kW AC. Then 6.48 ÷ (7.2 × 0.90) = 1 hour.</p><p>This example is for AC charging. It does not model DC fast charging.</p></details>
+</article>
+<section class="next"><div><strong>Pass the challenge to another team</strong><p>Project this page or share the saved file. The two rounds work offline. Scan the code or tap below for a new set of questions online.</p><a href="https://www.evpulse.co.in/ev-quiz?utm_source=student_team&amp;utm_medium=referral&amp;utm_campaign=ev_quiz_01&amp;utm_content=ac_lab">Take the free five-question EV quiz →</a></div>
+<a href="https://www.evpulse.co.in/ev-quiz?utm_source=student_team&amp;utm_medium=referral&amp;utm_campaign=ev_quiz_01&amp;utm_content=ac_lab"><img alt="Scan for the five-question EVPulse quiz" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADUAAAA1AQAAAADJnZ7dAAABkElEQVR4nIXRzyvkcRzH8dfnPZ/5fkkufsysH4XdtAcatimrOKhVGLHa2k1EYw/rIr9lCjVKOexeZC+OIiHUjJLLpiTLXvZClHaGA9GQ+TIzn8/UfOezBzcXz8vjD3gyBQCIE556LjeK//Qmo5VMXPty3cdzZA63r50/gKBVJ/e84FAFvhSAicDRb3vrHAsX1wChSijzcmBISUQPTujLnYfrpbvXBwLcXPyWnbkDqC3nfNeCpGjQIOsjiLeZwdoMwOjIF+/XPaTyHvylMZA1s9vmLweLpi7d29VfSkyHCg81sEj46l3faQUM1sOGdMm1gU9pTnhJC9ydHwWA2EjjqGVQIoy4btM9lJ44/NCxD4rMumo2NSB59bYko0xyuXFW1+ACVx/3QmU/HERuzTVVBTLHU4vSjr1k5lhWCme8ELe8ze+QTHVavrfkvuHxV6tJ8bkZsSanNUuXTEl3Xv22RkaO4+JXEBBnN/2vByU3JxKb5T81Dsv+svoKQrwpUlsHiH+TsI1JhO2+UafwsBc+/AdpRJ8gmtMslAAAAABJRU5ErkJggg=="></a></section>
+<footer><a href="https://www.evpulse.co.in/calculators/charging-time">Try the charging time calculator</a>
+<a href="https://www.energy.gov/sites/prod/files/2014/02/f8/v2g_power_flow_rpt.pdf#page=28">AC limit reference · US DOE §2.1.2</a></footer>
+</main></body></html>

@@ -350,6 +350,21 @@ export default async function BlogPostPage({ params }: Params) {
 
         <QuizInvite />
 
+        {[
+          "ev-charging-ac-vs-dc-india-explained-basic",
+          "india-ev-charging-standards-ccs2-bharat-dc001-intermediate",
+          "ccs2-iso-15118-plc-handshake-ev-charging-expert",
+          "ev-charging-types-explained-basic",
+          "iec-61851-charging-interface-practical-guide"
+        ].includes(post.slug) && (
+          <aside aria-label="EV club activity" style={{ marginBottom: "1.25rem", lineHeight: 1.6 }}>
+            <strong>Teaching AC charging?</strong>{" "}
+            <a href="/ev-ac-charging-time-challenge.html" style={{ textDecoration: "underline" }}>Try a three-minute wallbox challenge</a>
+            <p>Let the group vote, then reveal the maths. Project the page or pass the file to another team. Both rounds work offline.</p>
+            <a href="/ev-ac-charging-time-challenge.html" download style={{ textDecoration: "underline" }}>Download the activity (HTML)</a>
+          </aside>
+        )}
+
         {currentLabArticles.has(post.slug) && (
           <aside aria-label="Battery team exercise" style={{ marginBottom: "1.25rem", lineHeight: 1.6 }}>
             <strong>Can your team explain a two-point battery gauge error?</strong>

@@ -65,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/resources/battery-loss`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/resources/bms-team-challenge`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/ev-battery-equivalent-full-cycles-worksheet.pdf`, priority: 0.7 },
+    { url: `${baseUrl}/ev-ac-charging-time-challenge.html`, priority: 0.8 },
     ...calculatorPages,
     ...categoryPages,
     ...blogPages,
