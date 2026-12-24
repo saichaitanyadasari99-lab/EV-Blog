@@ -27,6 +27,14 @@ export async function GET() {
     '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
     '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
     '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    '<item><title>EV club challenge: can the car make a test drive in 90 minutes?</title>'+
+    '<link>'+base+'/ev-ac-charging-time-challenge.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ac_lab_01</link>'+
+    '<guid isPermaLink="false">evpulse.co.in/club/ac-departure-v1</guid>'+
+    '<pubDate>Thu, 24 Dec 2026 02:36:00 GMT</pubDate>'+
+    '<description><![CDATA[<p>A student team needs to add 6.48 kWh before a test drive. The wallbox offers 7.2 kW AC, the car accepts 3.6 kW AC and 90% reaches the battery. Assume steady power. Would a bigger wallbox get the team out in 90 minutes?</p>'+
+    '<p><a href="'+base+'/ev-ac-charging-time-challenge.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ac_lab_01">Run the two-round vote</a> before revealing the answer. Save the page for offline use or share it with another team.</p>'+
+    '<p><strong>Answer</strong> — No. In 1.5 hours the battery gains 3.6 × 0.90 × 1.5 = 4.86 kWh, leaving 1.62 kWh to go. Meeting the deadline requires 6.48 ÷ (1.5 × 0.90) = 4.8 kW at the AC input. The existing wallbox can supply that much, but this car cannot draw it.</p>'+
+    '<p><a href="'+base+'/ev-quiz?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ev_quiz_01&amp;utm_content=ac_departure">Try five more EV questions</a> with worked answers. No email required.</p>]]></description></item>'+
     '<item><title>Battery club worksheet: can a round trip end at the same charge and still count as cycling?</title>'+
     '<link>'+base+'/blog/calendar-aging-vs-cycle-aging-ev-battery-intermediate?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=efc_sheet_01</link>'+
     '<guid isPermaLink="false">evpulse.co.in/worksheets/equivalent-full-cycles-v1</guid>'+
