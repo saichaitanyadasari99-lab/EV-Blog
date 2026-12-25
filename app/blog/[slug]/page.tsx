@@ -237,7 +237,17 @@ export default async function BlogPostPage({ params }: Params) {
     ? markdownToHtml(postRecord.markdown_content)
     : renderTiptapHtml(post?.content ?? null);
   const quizzes = extractQuizzes(html);
-  const cleanHtml = stripH1(quizzes.length > 0 ? stripQuizBlocks(html) : html);
+  const body = stripH1(quizzes.length > 0 ? stripQuizBlocks(html) : html);
+  // Retire this display correction once the stored article is revised.
+  const needsScopeCorrection = post.slug === "ais-156" && (
+    body.includes("All electric vehicles classified under L-category (2W, 3W) and M/N-category (4W passenger and commercial)") ||
+    body.includes("Extended to 4W M/N category.")
+  );
+  const cleanHtml = needsScopeCorrection
+    ? body
+        .replace("All electric vehicles classified under L-category (2W, 3W) and M/N-category (4W passenger and commercial)", "L-category electric power train vehicles. For M and N vehicles, refer to AIS-038 Rev. 2.")
+        .replace("Extended to 4W M/N category. ", "")
+    : body;
   const references = postRecord.references ?? [];
   const headings = extractHeadings(cleanHtml);
 
@@ -372,6 +382,21 @@ export default async function BlogPostPage({ params }: Params) {
             <a href="/evpulse-bms-current-lab.xlsx" download style={{ textDecoration: "underline" }}>Download the free Excel lab</a>
             {" · "}
             <a href="/resources/bms-team-challenge#dataset" style={{ textDecoration: "underline" }}>Use the CSV and worked answer</a>
+          </aside>
+        )}
+
+        {needsScopeCorrection && (
+          <aside aria-label="AIS-156 scope correction" className="panel" style={{ padding: "1rem", marginBottom: "1.4rem", lineHeight: 1.65 }}>
+            <strong>Correction · 25 December 2026</strong>
+            <p>We previously included M and N vehicles under AIS-156. AIS-156 covers L-category electric vehicles. For M and N vehicles, start with AIS-038 Rev. 2.</p>
+            <p>The ministry announced two implementation dates for Amendment 3 of both standards, 1 December 2022 and 31 March 2023. Earlier references below to an October 2023 Phase 2 deadline and transition periods are unreliable. Check the applicable notification before making an approval decision.</p>
+            <p>
+              <a style={{ textDecoration: "underline" }} href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2202970&amp;lang=1&amp;reg=1">Ministry guidance on vehicle categories</a>
+              {" · "}
+              <a style={{ textDecoration: "underline" }} href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1862596&amp;lang=2&amp;reg=48">Amendment 3 dates</a>
+              {" · "}
+              <a style={{ textDecoration: "underline" }} href="/standards#ais-study-card">Get the vehicle category study card</a>
+            </p>
           </aside>
         )}
 
