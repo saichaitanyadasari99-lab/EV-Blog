@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.evpulse.co.in";
 
 export const metadata: Metadata = {
-  title: "EV Standards Reference — India & Global",
+  title: "AIS-156 vs AIS-038 | EV standards in India and worldwide",
   description:
-    "Comprehensive reference of EV standards: Indian AIS/IS codes, IEC, ISO, UN ECE regulations, SAE J-standards, and charging protocol standards with latest amendments and scope.",
+    "Compare AIS-156 and AIS-038 Rev. 2 by vehicle category, download an EV club study card and explore Indian and international EV standards.",
   alternates: { canonical: `${baseUrl}/standards` },
   openGraph: {
     title: "EV Standards Reference — EVPulse",
     description:
-      "All major EV standards — AIS-038, AIS-156, IEC 62660, ISO 26262, UN ECE R100, SAE J1772 and more. Latest amendments, scope, and applicability at a glance.",
+      "Which EV safety standard should you open first? Compare L, M and N vehicles with a free study card for engineering teams.",
   },
 };
 
@@ -19,7 +19,7 @@ type Standard = {
   title: string;
   scope: string;
   latest: string;
-  status: "Active" | "Withdrawn" | "Draft" | "Under Revision";
+  status: "Reference" | "Active" | "Withdrawn" | "Draft" | "Under Revision";
   applicability: string[];
 };
 
@@ -40,76 +40,68 @@ const SECTIONS: Section[] = [
       "Automotive Industry Standards (AIS) by CMVR-TSC and Bureau of Indian Standards (IS/BIS) codes governing EVs sold in India.",
     standards: [
       {
-        id: "AIS-038 Rev 5",
-        title: "Electric/Hybrid Vehicle — Battery Operated Vehicle Safety",
-        scope:
-          "Safety requirements for electric power train of L, M and N category vehicles. Covers electrical safety, isolation resistance, water ingress (IP), mechanical integrity, and battery system requirements including thermal runaway notification.",
-        latest: "Rev 5 (2021)",
-        status: "Active",
-        applicability: ["2W", "3W", "4W", "EV Battery"],
+        id: "AIS-156",
+        title: "L category electric vehicles",
+        scope: "Part I covers electrical safety of the vehicle. Part II addresses the safety of the rechargeable electrical energy storage system (REESS).",
+        latest: "ARAI catalogue · Sep 2025",
+        status: "Reference",
+        applicability: ["L","REESS"],
       },
       {
-        id: "AIS-048 Rev 3",
-        title: "Safety Requirements for Electric Power Train Vehicles",
-        scope:
-          "Functional safety of high-voltage systems: insulation, overvoltage/overcurrent protection, disconnect in crash, and protection against electric shock. Mandatory for type approval.",
-        latest: "Rev 3 (2022)",
-        status: "Active",
-        applicability: ["4W", "Bus", "Truck"],
+        id: "AIS-038 Rev. 2",
+        title: "M and N category electric vehicles",
+        scope: "Start here for electric power train safety and REESS safety in these vehicle categories. Confirm the applicable amendments for your particular vehicle.",
+        latest: "ARAI catalogue · Sep 2025",
+        status: "Reference",
+        applicability: ["M","N","REESS"],
       },
       {
-        id: "AIS-049",
-        title: "Energy Consumption Measurement — BEV / PHEV",
-        scope:
-          "Test procedure and calculation method for measuring energy consumption (kWh/100km) and range (km) on Indian MIDC cycle and WLTC. Required for FAME-II subsidy eligibility.",
-        latest: "Amendment 1 (2022)",
-        status: "Active",
-        applicability: ["2W", "3W", "4W", "Testing"],
+        id: "AIS-039 Rev. 1",
+        title: "Electrical energy consumption",
+        scope: "Identifies the measurement method for electrical energy consumption. For electric range, look up AIS-040 separately.",
+        latest: "ARAI catalogue · Sep 2025",
+        status: "Reference",
+        applicability: ["Testing","Energy"],
       },
       {
-        id: "AIS-052",
-        title: "Type Approval of Electric / Hybrid Vehicles",
-        scope:
-          "Type approval procedure for M & N category EVs. Cross-references AIS-038, AIS-049, AIS-123, and CMVR rules for homologation.",
-        latest: "Rev 2 (2022)",
-        status: "Active",
-        applicability: ["4W", "Bus", "Type Approval"],
+        id: "AIS-048",
+        title: "Traction battery safety",
+        scope: "An earlier reference for traction battery safety. Check the vehicle category and applicable notifications before selecting a test programme.",
+        latest: "ARAI catalogue · Sep 2025",
+        status: "Reference",
+        applicability: ["Battery","Historical"],
       },
       {
-        id: "AIS-072 Part 1",
-        title: "EV Charging Infrastructure — AC Charging",
-        scope:
-          "Requirements for on-board chargers, AC supply equipment (EVSE), and connectors for single-phase (3.3 kW, 7.4 kW) and three-phase (11 kW, 22 kW) AC charging in India.",
-        latest: "Rev 1 (2022)",
-        status: "Active",
-        applicability: ["Charging", "EVSE", "OEM"],
+        id: "AIS-049 Rev. 1",
+        title: "Type approval of electric power train vehicles",
+        scope: "A starting point for the CMVR type approval process. Energy consumption and range have separate measurement documents.",
+        latest: "ARAI catalogue · Sep 2025",
+        status: "Reference",
+        applicability: ["Type approval"],
       },
       {
-        id: "AIS-072 Part 2",
-        title: "EV Charging Infrastructure — DC Fast Charging",
-        scope:
-          "Requirements for off-board DC chargers (Bharat DC-001 at 15 kW and CCS2/CHAdeMO protocols). Defines Type 1, Type 2, CCS-2 and CHAdeMO connector requirements for India.",
-        latest: "Rev 1 (2022)",
-        status: "Active",
-        applicability: ["Charging", "DC Fast Charge", "EVSE"],
+        id: "AIS-052 Rev. 1",
+        title: "Bus body design and approval",
+        scope: "Covers bus body design and approval. For an electric bus, check electric power train safety separately.",
+        latest: "ARAI catalogue · Sep 2025",
+        status: "Reference",
+        applicability: ["Bus"],
       },
       {
-        id: "AIS-123 Rev 2",
-        title: "EV Battery Pack & System — Performance & Reliability",
-        scope:
-          "Capacity, energy, power, cycle life, and calendar life testing of traction battery packs and systems for M and N category vehicles. India's equivalent of IEC 62660-2.",
-        latest: "Rev 2 (2023)",
-        status: "Active",
-        applicability: ["EV Battery", "4W", "Testing"],
+        id: "AIS-123 Part 3",
+        title: "Electric propulsion retrofit kits",
+        scope: "Covers type approval of electric propulsion kits for conversion. Check the relevant part for hybrid retrofits.",
+        latest: "ARAI catalogue · Sep 2025",
+        status: "Reference",
+        applicability: ["Retrofit"],
       },
       {
-        id: "AIS-156 / Phase 2",
-        title: "Advanced Chemistry Cell (ACC) Battery — Safety",
-        scope:
-          "Safety and performance requirements for ACC-based battery packs used in EVs. Covers thermal propagation, abuse testing (overcharge, short circuit, crush, nail penetration), and fire safety. Phase 2 adds thermal runaway warning requirements.",
-        latest: "Phase 2 (Effective Oct 2023)",
-        status: "Active",
-        applicability: ["EV Battery", "2W", "3W", "4W", "Safety"],
+        id: "AIS-138 Part 1",
+        title: "Conductive AC charging",
+        scope: "Covers conductive AC charging systems. For DC equipment, consult Part 2.",
+        latest: "ARAI catalogue · Sep 2025",
+        status: "Reference",
+        applicability: ["Charging","AC"],
       },
       {
         id: "IS 17017 Part 1",
@@ -457,7 +449,7 @@ const SECTIONS: Section[] = [
         id: "CHAdeMO 3.0",
         title: "CHAdeMO DC Fast Charging Protocol",
         scope:
-          "Japanese DC fast charging connector and communication protocol. Versions 1.x: up to 62.5 kW. Version 2.0: 400 kW. Version 3.0 (ChaoJi): up to 900 kW with bidirectional V2G. Supported by Toyota, Nissan, and some Chinese OEMs. AIS-072 Part 2 includes CHAdeMO as an accepted DC connector in India.",
+          "Japanese DC fast charging connector and communication protocol. Versions 1.x: up to 62.5 kW. Version 2.0: 400 kW. Version 3.0 (ChaoJi): up to 900 kW with bidirectional V2G. Supported by Toyota, Nissan, and some Chinese OEMs.",
         latest: "CHAdeMO 3.0 / ChaoJi (2021)",
         status: "Active",
         applicability: ["DC Fast Charge", "V2G", "Japan"],
@@ -511,9 +503,9 @@ const SECTIONS: Section[] = [
         id: "CMVR Rule 126",
         title: "Central Motor Vehicles Rules — EV Type Approval",
         scope:
-          "Mandates type approval for all EVs sold in India per AIS-038 (safety), AIS-049 (energy), AIS-123 (battery), and AIS-156 (ACC battery safety). FAME-II eligibility requires AIS-049 range certification.",
-        latest: "Amendment GSR 719(E) — 2022",
-        status: "Active",
+          "Check the current Central Motor Vehicles Rules and applicable notifications for prototype testing and the approval route for the vehicle.",
+        latest: "CMVR Rule 126",
+        status: "Reference",
         applicability: ["Type Approval", "India", "2W", "3W", "4W"],
       },
       {
@@ -545,18 +537,18 @@ const SECTIONS: Section[] = [
       },
       {
         id: "AIS-138 Part 2",
-        title: "Requirements for EV Charging Stations — DC Charging",
-        scope:
-          "Technical requirements for DC public charging stations in India: electrical protection, metering accuracy, communication interfaces (OCPP), cyber security, and physical accessibility. Specifies CCS-2 and CHAdeMO connectors.",
-        latest: "Part 2 (2020)",
-        status: "Active",
-        applicability: ["DC Fast Charge", "EVSE", "India"],
+        title: "Conductive DC charging",
+        scope: "Covers conductive DC charging systems. Check the equipment and vehicle interface against the applicable edition.",
+        latest: "ARAI catalogue · Sep 2025",
+        status: "Reference",
+        applicability: ["Charging","DC"],
       },
     ],
   },
 ];
 
 const STATUS_STYLE: Record<Standard["status"], { bg: string; color: string }> = {
+  Reference:      { bg: "rgba(80,150,200,0.12)", color: "inherit" },
   Active:         { bg: "rgba(0,214,143,0.12)",  color: "#00d68f" },
   Withdrawn:      { bg: "rgba(255,69,69,0.12)",  color: "#ff4545" },
   Draft:          { bg: "rgba(255,214,10,0.12)", color: "#ffd60a" },
@@ -571,7 +563,7 @@ export default function StandardsPage() {
         <div className="hero-badge">REFERENCE</div>
         <h1 className="page-title">EV Standards Reference</h1>
         <p className="page-subtitle">
-          India (AIS/BIS) · IEC · ISO · UN ECE · SAE · Charging Protocols · Policy — all in one place, with latest amendments and scope.
+          A study guide to Indian and international EV standards. Check current editions and official notifications before compliance work.
         </p>
       </section>
 
@@ -583,6 +575,25 @@ export default function StandardsPage() {
           </a>
         ))}
       </div>
+
+      <section className="panel" id="ais-study-card" aria-labelledby="ais-study-title" style={{padding:"clamp(1rem,3vw,2rem)", margin:"1rem 0", lineHeight:1.6}}>
+        <h2 id="ais-study-title" style={{fontSize:"clamp(1.2rem,3vw,1.6rem)", fontWeight:700}}>AIS-156 vs AIS-038 Rev. 2</h2>
+        <p>Which safety document would you open for an L5 electric three-wheeler and an N1 goods van that use the same cell chemistry?</p>
+        <details style={{margin:"0.8rem 0"}}>
+          <summary style={{cursor:"pointer", fontWeight:600}}>Reveal the answer for your study group</summary>
+          <p>Start with <strong>AIS-156 for L5</strong> and <strong>AIS-038 Rev. 2 for N1</strong>. An M1 passenger car also points to AIS-038 Rev. 2. Use the vehicle’s documented category to pick the starting reference. Cell chemistry alone cannot tell you which standard applies.</p>
+        </details>
+        <div style={{display:"flex", gap:"0.75rem", flexWrap:"wrap", marginBottom:"0.8rem"}}>
+          <a className="std-nav-pill" href="/evpulse-ais-156-vs-038.png" download="EVPulse-AIS-study-card.png">Save the team card (PNG)</a>
+          <a className="std-nav-pill" href="/ev-quiz?utm_source=ev_tool&amp;utm_medium=onsite&amp;utm_campaign=ev_quiz_01&amp;utm_content=ais_reference">Try 5 EV questions</a>
+        </div>
+        <p>Pass the card to a classmate or project it in the lab. Scan its QR code for the battery and charging quiz. No sign-up needed.</p>
+        <p style={{fontSize:"0.9rem", marginTop:"0.7rem"}}>Check the sources in the{" "}
+          <a style={{textDecoration:"underline"}} href="https://hmr.araiindia.com/api/AISFiles/0_List_of_AIS_published-23_09_2025_b1a1420c-f80f-4c08-aea3-32d1509c2345.pdf">ARAI catalogue</a>,{" "}
+          <a style={{textDecoration:"underline"}} href="https://hmr.araiindia.com/Control/AIS/1122018124347PMAIS-053_7amds_and_Corri_1.PDF">vehicle category definitions</a> and{" "}
+          <a style={{textDecoration:"underline"}} href="https://cms.araiindia.com/MediaFiles/ARAI-Update_Q1_202122_11677.pdf#page=4">ARAI battery safety overview</a>.
+        </p>
+      </section>
 
       {/* Sections */}
       {SECTIONS.map((section) => (
@@ -615,7 +626,7 @@ export default function StandardsPage() {
                 <p className="std-scope">{std.scope}</p>
                 <div className="std-footer">
                   <div className="std-latest">
-                    <span className="std-latest-label">Latest</span>
+                    <span className="std-latest-label">{std.status === "Reference" ? "Source" : "Edition"}</span>
                     <span className="std-latest-val">{std.latest}</span>
                   </div>
                   <div className="std-tags">
