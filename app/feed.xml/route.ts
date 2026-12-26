@@ -27,6 +27,13 @@ export async function GET() {
     '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
     '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
     '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    '<item><title>EV team exercise — same battery cell, different safety standards?</title>'+
+    '<link>'+base+'/blog/ais-156?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ais_scope_01</link>'+
+    '<guid isPermaLink="false">evpulse.co.in/club/ais-scope-v1</guid>'+
+    '<pubDate>Sat, 26 Dec 2026 02:35:00 GMT</pubDate>'+
+    '<description><![CDATA[<p>Two teams choose the same cell for an L-category three-wheeler and an N-category delivery van. Can they use the same battery safety checklist? Ask your team to vote before showing the <a href="'+base+'/standards?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ais_scope_01#ais-study-card">vehicle category card</a>.</p>'+
+    '<p>The three-wheeler points to AIS-156 and the van to AIS-038 Rev. 2. Now try a review sheet that assigns one date to all of clause 6.1.3. <a href="'+base+'/blog/ais-156?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ais_scope_01">Find the exception in the ministry tables</a>.</p>'+
+    '<p><a href="'+base+'/ev-quiz?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ev_quiz_01&amp;utm_content=ais_scope">Practise with five EV questions</a> and compare answers with a teammate.</p>]]></description></item>'+
     '<item><title>EV club challenge: can the car make a test drive in 90 minutes?</title>'+
     '<link>'+base+'/ev-ac-charging-time-challenge.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ac_lab_01</link>'+
     '<guid isPermaLink="false">evpulse.co.in/club/ac-departure-v1</guid>'+

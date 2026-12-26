@@ -2,7 +2,7 @@ import { QuizInvite } from "@/components/QuizInvite";
 import { BriefBox } from "@/components/BriefBox";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPublishedPostBySlug, getPublishedPosts } from "@/lib/posts";
+import { getPublishedPostBySlug as readPublishedPost, getPublishedPosts } from "@/lib/posts";
 import "katex/dist/katex.min.css";
 import { renderTiptapHtml } from "@/lib/tiptap";
 import { markdownToHtml } from "@/lib/markdown";
@@ -186,6 +186,61 @@ function stripQuizBlocks(html: string): string {
   return result.join("");
 }
 
+// Only the original April article needs a display correction. A new CMS revision takes precedence.
+async function getPublishedPostBySlug(slug: string): Promise<PostRecord | null> {
+  const post = await readPublishedPost(slug);
+  if (!post || post.slug !== "ais-156" || post.updated_at !== "2026-04-08T05:52:39.009693+00:00") return post;
+  return {
+    ...post,
+    title: "AIS-156 vs AIS-038 Rev. 2 for Indian EVs",
+    excerpt: "Which battery safety standard covers an electric three-wheeler or a delivery van? Work through L, M and N categories and the two dates in Amendment 3.",
+    updated_at: "2026-12-26T02:35:00Z",
+    reading_time: 2,
+    content: null,
+    stats: null,
+    pullquote: null,
+    markdown_content: `Two student teams use the same lithium-ion cell. One builds an electric three-wheeler and the other builds an electric delivery van. Can they start with the same battery safety checklist?
+
+## AIS-156 or AIS-038 Rev. 2?
+
+Look up the vehicle category in the design or approval documents. The Ministry of Heavy Industries identifies AIS-156 for **L-category** EVs and AIS-038 Rev. 2 for **M and N**. Cell chemistry alone cannot tell you which standard to open.
+
+| Vehicle in this exercise | Documented category | Start with |
+| --- | --- | --- |
+| Electric three-wheeler | L | AIS-156 |
+| Electric passenger car | M | AIS-038 Rev. 2 |
+| Electric delivery van | N | AIS-038 Rev. 2 |
+
+The two teams need different starting documents. Now swap the van for the passenger car. The category changes from N to M, but the car and van both point to AIS-038 Rev. 2. If a drawing only says “delivery vehicle”, ask for its category before choosing a standard.
+
+## Which date belongs to AIS-156 clause 6.1.3(e)?
+
+A teammate has written “6.1.3 — 1 December 2022” on a review sheet. Does that date cover earth leakage detection? Follow the AIS-156 column in the September 2022 ministry announcement for Amendment 3.
+
+1. **Phase 1, 1 December 2022.** Clause 6.1.3 appears with an explicit exception for paragraph (e).
+2. **Phase 2, 31 March 2023.** Paragraph 6.1.3(e) appears separately under earth leakage detection.
+
+Split the row in two. Record the exception beside the December entry and put the full paragraph number beside the March entry. That keeps a later reader from applying the parent clause date to every requirement.
+
+## Try it with your EV team
+
+Give a teammate a drawing marked “N” and a test sheet headed “AIS-156, clause 6.1.3(e)”. Which detail should they check first?
+
+Start with the mismatch between the category and the document. Open AIS-038 Rev. 2 for the N vehicle and locate the relevant provision there before checking dates. Do not carry an AIS-156 clause number across to another standard.
+
+These dates describe the historical rollout of Amendment 3. For a specific approval, consult the applicable notifications, the current standard and the vehicle documentation.`,
+    faqs: [
+      { question: "Which vehicles does AIS-156 cover?", answer: "The ministry lists L-category electric vehicles under AIS-156. It lists M- and N-category electric vehicles under AIS-038 Rev. 2." },
+      { question: "Does Phase 2 mean Amendment 4?", answer: "No. The ministry split Amendment 3 into two implementation phases. The second phase took effect on 31 March 2023." },
+      { question: "Does this timeline establish a grace period for a particular model?", answer: "No. Check the applicable notifications and the approval documents for that model." },
+    ],
+    references: [
+      { title: "Ministry of Heavy Industries · EV categories, 12 December 2025", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2202970&lang=1&reg=1" },
+      { title: "Ministry of Road Transport and Highways · Amendment 3 phase tables, 27 September 2022", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1862596&lang=2&reg=48" },
+    ],
+  };
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPublishedPostBySlug(slug);
@@ -238,16 +293,8 @@ export default async function BlogPostPage({ params }: Params) {
     : renderTiptapHtml(post?.content ?? null);
   const quizzes = extractQuizzes(html);
   const body = stripH1(quizzes.length > 0 ? stripQuizBlocks(html) : html);
-  // Retire this display correction once the stored article is revised.
-  const needsScopeCorrection = post.slug === "ais-156" && (
-    body.includes("All electric vehicles classified under L-category (2W, 3W) and M/N-category (4W passenger and commercial)") ||
-    body.includes("Extended to 4W M/N category.")
-  );
-  const cleanHtml = needsScopeCorrection
-    ? body
-        .replace("All electric vehicles classified under L-category (2W, 3W) and M/N-category (4W passenger and commercial)", "L-category electric power train vehicles. For M and N vehicles, refer to AIS-038 Rev. 2.")
-        .replace("Extended to 4W M/N category. ", "")
-    : body;
+  const cleanHtml = body;
+  const needsScopeCorrection = post.slug === "ais-156" && post.updated_at === "2026-12-26T02:35:00Z";
   const references = postRecord.references ?? [];
   const headings = extractHeadings(cleanHtml);
 
@@ -387,16 +434,9 @@ export default async function BlogPostPage({ params }: Params) {
 
         {needsScopeCorrection && (
           <aside aria-label="AIS-156 scope correction" className="panel" style={{ padding: "1rem", marginBottom: "1.4rem", lineHeight: 1.65 }}>
-            <strong>Correction · 25 December 2026</strong>
-            <p>We previously included M and N vehicles under AIS-156. AIS-156 covers L-category electric vehicles. For M and N vehicles, start with AIS-038 Rev. 2.</p>
-            <p>The ministry announced two implementation dates for Amendment 3 of both standards, 1 December 2022 and 31 March 2023. Earlier references below to an October 2023 Phase 2 deadline and transition periods are unreliable. Check the applicable notification before making an approval decision.</p>
-            <p>
-              <a style={{ textDecoration: "underline" }} href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2202970&amp;lang=1&amp;reg=1">Ministry guidance on vehicle categories</a>
-              {" · "}
-              <a style={{ textDecoration: "underline" }} href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1862596&amp;lang=2&amp;reg=48">Amendment 3 dates</a>
-              {" · "}
-              <a style={{ textDecoration: "underline" }} href="/standards#ais-study-card">Get the vehicle category study card</a>
-            </p>
+            <strong>Correction · 26 December 2026</strong>
+            <p>We previously included M and N vehicles under AIS-156 and gave an incorrect Phase 2 date. This guide now follows the ministry’s category split and Amendment 3 tables.</p>
+            <a style={{ textDecoration: "underline" }} href="/standards#ais-study-card">Get the vehicle category study card</a>
           </aside>
         )}
 
