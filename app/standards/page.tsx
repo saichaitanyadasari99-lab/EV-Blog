@@ -1,6 +1,10 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.evpulse.co.in";
+
+const cardPath = "/evpulse-ais-156-vs-038.png";
+const cardAlt = "Indian EV battery standards by vehicle category. L uses AIS-156, while M and N use AIS-038 Rev. 2.";
 
 export const metadata: Metadata = {
   title: "AIS-156 vs AIS-038 | EV standards in India and worldwide",
@@ -8,7 +12,9 @@ export const metadata: Metadata = {
     "Compare AIS-156 and AIS-038 Rev. 2 by vehicle category, download an EV club study card and explore Indian and international EV standards.",
   alternates: { canonical: `${baseUrl}/standards` },
   openGraph: {
-    title: "EV Standards Reference — EVPulse",
+    title: "AIS-156 or AIS-038 Rev. 2? An EV study card for L, M and N vehicles",
+    url: `${baseUrl}/standards`,
+    images: [{ url: `${baseUrl}${cardPath}`, width: 1080, height: 1350, alt: cardAlt }],
     description:
       "Which EV safety standard should you open first? Compare L, M and N vehicles with a free study card for engineering teams.",
   },
@@ -580,11 +586,21 @@ export default function StandardsPage() {
         <h2 id="ais-study-title" style={{fontSize:"clamp(1.2rem,3vw,1.6rem)", fontWeight:700}}>AIS-156 vs AIS-038 Rev. 2</h2>
         <p>Which safety document would you open for an L5 electric three-wheeler and an N1 goods van that use the same cell chemistry?</p>
         <details style={{margin:"0.8rem 0"}}>
-          <summary style={{cursor:"pointer", fontWeight:600}}>Reveal the answer for your study group</summary>
+          <summary style={{cursor:"pointer", fontWeight:600}}>Reveal the answer and preview the study card</summary>
           <p>Start with <strong>AIS-156 for L5</strong> and <strong>AIS-038 Rev. 2 for N1</strong>. An M1 passenger car also points to AIS-038 Rev. 2. Use the vehicle’s documented category to pick the starting reference. Cell chemistry alone cannot tell you which standard applies.</p>
+          <figure style={{ margin: "1rem 0", maxWidth: 440 }}>
+            <a href={cardPath} aria-label="Open the full-size AIS study card">
+              <Image unoptimized src={cardPath} width={1080} height={1350} alt={cardAlt}
+                style={{ display: "block", width: "100%", height: "auto", borderRadius: 12 }} />
+            </a>
+            <figcaption style={{ marginTop: "0.5rem" }}>
+              Try one more round. Replace the goods van with an M1 passenger car. Does the starting standard change?{" "}
+              <a style={{ textDecoration: "underline" }} href="/blog/ais-156">Check the worked example</a>.
+            </figcaption>
+          </figure>
         </details>
         <div style={{display:"flex", gap:"0.75rem", flexWrap:"wrap", marginBottom:"0.8rem"}}>
-          <a className="std-nav-pill" href="/evpulse-ais-156-vs-038.png" download="EVPulse-AIS-study-card.png">Save the team card (PNG)</a>
+          <a className="std-nav-pill" href={cardPath} download="EVPulse-AIS-study-card.png">Save the team card (PNG)</a>
           <a className="std-nav-pill" href="/ev-quiz?utm_source=ev_tool&amp;utm_medium=onsite&amp;utm_campaign=ev_quiz_01&amp;utm_content=ais_reference">Try 5 EV questions</a>
         </div>
         <p>Pass the card to a classmate or project it in the lab. Scan its QR code for the battery and charging quiz. No sign-up needed.</p>
