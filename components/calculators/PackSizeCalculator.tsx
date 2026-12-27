@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   CartesianGrid,
   ComposedChart,
@@ -10,10 +10,9 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-  ReferenceLine,
   ReferenceDot,
 } from "recharts";
-import { NumberField, clampNumber, downloadCsv, toCsv, useShareUrl, InputSection, StepByStep, shareResults } from "./common";
+import { NumberField, clampNumber, downloadCsv, toCsv, InputSection, StepByStep } from "./common";
 
 type Chemistry = "lfp" | "nmc" | "nca" | "na-ion";
 type UnitSystem = "metric" | "imperial";
@@ -122,12 +121,63 @@ function defaultInputs(): Inputs {
   };
 }
 
-const CHEMISTRY_LIMITS: Record<Chemistry, { maxChargeC: number; maxDischargeC: number }> = {
-  lfp: { maxChargeC: 0.5, maxDischargeC: 3 },
-  nmc: { maxChargeC: 1.0, maxDischargeC: 3 },
-  nca: { maxChargeC: 0.8, maxDischargeC: 3 },
-  "na-ion": { maxChargeC: 1.0, maxDischargeC: 3 },
-};
+// Preserve the original short query keys. Only accept bounded inputs from the calculator.
+function readPack(search: string): Inputs | null {
+  const q = new URLSearchParams(search);
+  if (!q.has("s") || !q.has("p")) return null;
+  const preset = CELL_PRESETS.find(item => item.id === q.get("preset"));
+  if (q.has("preset") && !preset) return null;
+  const initial = { ...defaultInputs(), ...(preset ? {
+    presetId: preset.id, chemistry: preset.chemistry, capacityAh: preset.capacityAh,
+    nominalVoltage: preset.nominalVoltage, cellWeightKg: preset.cellWeightKg,
+    cellLengthMm: preset.cellLengthMm, cellWidthMm: preset.cellWidthMm, cellHeightMm: preset.cellHeightMm,
+  } : {}) };
+  const chem = q.get("chem") ?? initial.chemistry;
+  if (chem !== "lfp" && chem !== "nmc" && chem !== "nca" && chem !== "na-ion") return null;
+  const units = q.get("units") ?? "metric";
+  if (units !== "metric" && units !== "imperial") return null;
+  const mode = q.get("mode") ?? "series";
+  if (mode !== "target" && mode !== "series") return null;
+  const number = (key: string, fallback: number, min: number, max: number, integer = false) => {
+    const raw = q.get(key);
+    if (raw !== null && !/^\d+(?:\.\d+)?$/.test(raw)) return NaN;
+    const value = raw === null ? fallback : Number(raw);
+    return Number.isFinite(value) && value >= min && value <= max && (!integer || Number.isInteger(value))
+      ? value : NaN;
+  };
+  const inputs: Inputs = {
+    ...initial, chemistry: chem, unitSystem: units, useTargetVoltage: mode === "target",
+    nominalVoltage: number("cellv", initial.nominalVoltage, 2, 4.3),
+    capacityAh: number("cap", initial.capacityAh, 10, 320),
+    cellWeightKg: number("kg", initial.cellWeightKg, 0.2, 8),
+    targetPackVoltage: number("target", initial.targetPackVoltage, 24, 1000),
+    sCount: number("s", initial.sCount, 1, mode === "target" ? 500 : 300, true),
+    pCount: number("p", initial.pCount, 1, 50, true),
+    cellsPerModule: number("module", initial.cellsPerModule, 4, 96, true),
+    thermalGapMm: number("gap", initial.thermalGapMm, 0.5, 8),
+    busbarThicknessMm: number("bar", initial.busbarThicknessMm, 0.5, 10),
+    compressionThicknessMm: number("plate", initial.compressionThicknessMm, 1, 20),
+    powerDrawKw: number("kw", initial.powerDrawKw, 5, 500),
+  };
+  if (Object.values(inputs).some(value => Number.isNaN(value))) return null;
+  if (inputs.useTargetVoltage && Math.round(inputs.targetPackVoltage / inputs.nominalVoltage) !== inputs.sCount) return null;
+  inputs.sCount = Math.min(inputs.sCount, 300);
+  return inputs;
+}
+
+function packLink(inputs: Inputs, series: number) {
+  const params = new URLSearchParams({
+    s: String(series), p: String(inputs.pCount), cap: String(inputs.capacityAh),
+    cellv: String(inputs.nominalVoltage), chem: inputs.chemistry, preset: inputs.presetId,
+    mode: inputs.useTargetVoltage ? "target" : "series",
+    target: String(inputs.targetPackVoltage), kg: String(inputs.cellWeightKg),
+    module: String(inputs.cellsPerModule), gap: String(inputs.thermalGapMm),
+    bar: String(inputs.busbarThicknessMm), plate: String(inputs.compressionThicknessMm),
+    kw: String(inputs.powerDrawKw), units: inputs.unitSystem,
+    utm_source: "reader", utm_medium: "referral", utm_campaign: "pack_share_01",
+  });
+  return readPack(params.toString()) ? "/calculators/pack-size?" + params.toString() : "";
+}
 
 function mmToInches(mm: number) {
   return mm / 25.4;
@@ -136,6 +186,18 @@ function mmToInches(mm: number) {
 export function PackSizeCalculator() {
   const [inputs, setInputs] = useState<Inputs>(defaultInputs);
   const [showSteps, setShowSteps] = useState(false);
+
+  const [notice, setNotice] = useState("");
+  const [manual, setManual] = useState("");
+  useEffect(() => {
+    const search = window.location.search;
+    const params = new URLSearchParams(search);
+    if (!params.has("s") || !params.has("p")) return;
+    const restored = readPack(search);
+    if (restored) setInputs(restored);
+    setNotice(restored ? "Shared settings loaded. Edit the inputs to compare another pack." :
+      "Invalid shared settings. Showing the default pack.");
+  }, []);
 
   const computed = useMemo(() => {
     const series = inputs.useTargetVoltage
@@ -174,7 +236,7 @@ export function PackSizeCalculator() {
     const packCurrentAtLoad = (inputs.powerDrawKw * 1000) / Math.max(packVoltage, 1);
     const cRateAtLoad = packCurrentAtLoad / Math.max(packCapacityAh, 1);
 
-    const chemLimits = CHEMISTRY_LIMITS[inputs.chemistry];
+
 
     const bands = [48, 96, 400, 800];
     const nearest = bands.reduce((acc, v) => (Math.abs(v - packVoltage) < Math.abs(acc - packVoltage) ? v : acc), bands[0]);
@@ -186,20 +248,18 @@ export function PackSizeCalculator() {
       const current = (powerKw * 1000) / Math.max(packVoltage, 1);
       const cRate = current / Math.max(packCapacityAh, 1);
       const dcirOhm = inputs.chemistry === "lfp" ? 0.00085 : 0.0012;
-      const heatW = current * current * dcirOhm;
+      const heatW = (current / parallel) ** 2 * dcirOhm;
       return {
         powerKw,
         cRate: Number(cRate.toFixed(2)),
         heatPerCell: Number(heatW.toFixed(1)),
-        inDangerZone: cRate > chemLimits.maxChargeC,
-        inWarningZone: cRate > chemLimits.maxChargeC * 0.8,
       };
     });
 
     const steps = [
       {
         title: "Series Count",
-        formula: `S = Target Voltage / Cell Nominal Voltage = ${inputs.targetPackVoltage} / ${inputs.nominalVoltage.toFixed(2)}`,
+        formula: inputs.useTargetVoltage ? `S = round(${inputs.targetPackVoltage} / ${inputs.nominalVoltage})` : `S = ${series} (manual)`,
         result: `${series} cells`,
       },
       {
@@ -214,7 +274,7 @@ export function PackSizeCalculator() {
       },
       {
         title: "Gross Energy",
-        formula: `E = (S × V_cell × Ah) / 1000 = (${series} × ${inputs.nominalVoltage.toFixed(2)} × ${inputs.capacityAh}) / 1000`,
+        formula: `E = (S × V_cell × P × Ah_cell) / 1000 = (${series} × ${inputs.nominalVoltage} × ${parallel} × ${inputs.capacityAh}) / 1000`,
         result: `${packEnergyKwh.toFixed(2)} kWh`,
       },
       {
@@ -224,7 +284,7 @@ export function PackSizeCalculator() {
       },
       {
         title: "Volumetric Density",
-        formula: `Wh/L = E_gross / Volume = ${packEnergyKwh.toFixed(2)} / ${packVolumeL.toFixed(2)}`,
+        formula: `Wh/L = E_Wh / Volume = ${(packEnergyKwh * 1000).toFixed(2)} / ${packVolumeL.toFixed(2)}`,
         result: `${volumetricWhL.toFixed(1)} Wh/L`,
       },
       {
@@ -257,18 +317,11 @@ export function PackSizeCalculator() {
       nearest,
       bandStatus,
       powerCurve,
-      chemLimits,
       steps,
     };
   }, [inputs]);
 
-  const shareUrl = useShareUrl("pack-size", {
-    s: computed.series,
-    p: inputs.pCount,
-    cap: inputs.capacityAh,
-    cellv: inputs.nominalVoltage,
-    chem: inputs.chemistry,
-  });
+  const shareUrl = packLink(inputs, computed.series);
 
   const exportResults = () => {
     const csv = toCsv([
@@ -288,17 +341,28 @@ export function PackSizeCalculator() {
     downloadCsv("battery-pack-designer.csv", csv);
   };
 
-  const shareResultsFn = () => {
-    shareResults("Battery Pack Designer Results", {
-      Chemistry: inputs.chemistry,
-      "Series (S)": computed.series,
-      "Parallel (P)": computed.parallel,
-      "Pack Voltage": `${computed.packVoltage.toFixed(1)} V`,
-      "Pack Capacity": `${computed.packCapacityAh.toFixed(1)} Ah`,
-      "Pack Energy": `${computed.packEnergyKwh.toFixed(2)} kWh`,
-      "Volumetric Density": `${computed.volumetricWhL.toFixed(1)} Wh/L`,
-      "C-rate @ Load": `${computed.cRateAtLoad.toFixed(2)} C`,
-    });
+  const sharePack = async (copyOnly: boolean) => {
+    if (!shareUrl) return;
+    const url = new URL(shareUrl, window.location.origin).href;
+    const text = `Compare this ${inputs.chemistry.toUpperCase()} pack on EVPulse — ${computed.series}S${computed.parallel}P, ${computed.packVoltage.toFixed(1)} V, ${computed.packCapacityAh} Ah, ${computed.packEnergyKwh.toFixed(2)} kWh nominal, ${computed.volumetricWhL.toFixed(1)} Wh/L, ${computed.cRateAtLoad.toFixed(2)} C at ${inputs.powerDrawKw} kW. Open the model to compare parallel counts.`;
+    setManual("");
+    setNotice("");
+    if (!copyOnly && navigator.share) {
+      try {
+        await navigator.share({ title: "EVPulse battery pack comparison", text, url });
+        return;
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
+      }
+    }
+    const message = copyOnly ? url : text + "\n" + url;
+    try {
+      await navigator.clipboard.writeText(message);
+      setNotice(copyOnly ? "Pack link copied." : "Results and link copied.");
+    } catch {
+      setManual(message);
+      setNotice("Select and copy the text below.");
+    }
   };
 
   const applyPreset = (presetId: string) => {
@@ -329,11 +393,11 @@ export function PackSizeCalculator() {
     ? computed.packHeightMm
     : mmToInches(computed.packHeightMm);
 
-  const currentPowerPoint = computed.powerCurve.find(p => Math.abs(p.powerKw - inputs.powerDrawKw) < 15);
+  const currentPowerPoint = computed.powerCurve.find(p => p.powerKw === inputs.powerDrawKw);
 
   return (
     <div className="calc-india-wrap">
-      <section className="calc-india-form">
+      <section className="calc-india-form" onChangeCapture={() => { setNotice(""); setManual(""); }}>
         <InputSection title="Cell Definition">
           <div className="input-group">
             <label>Cell Preset</label>
@@ -495,10 +559,14 @@ export function PackSizeCalculator() {
           />
         </InputSection>
 
+        <p className="calc-note">Send a teammate your settings to compare packs. The link includes your inputs and a reader referral tag.</p>
+        <div role="status">{shareUrl ? notice : "Check the input ranges before sharing."}</div>
+        {manual && <textarea readOnly aria-label="Pack link and results" rows={5} value={manual}
+          style={{ width: "100%" }} onFocus={event => event.currentTarget.select()} />}
         <div className="calc-actions">
           <button className="calc-btn" type="button" onClick={exportResults}>Export CSV</button>
-          <button className="calc-btn" type="button" onClick={shareResultsFn}>Share Results</button>
-          <a className="calc-link" href={shareUrl}>Share Config URL</a>
+          <button className="calc-btn" type="button" disabled={!shareUrl} onClick={() => sharePack(false)}>Share Results</button>
+          <button className="calc-btn" type="button" disabled={!shareUrl} onClick={() => sharePack(true)}>Copy pack link</button>
           <button className="calc-btn secondary" type="button" onClick={() => setShowSteps(!showSteps)}>
             {showSteps ? "Hide Steps" : "Show Calculation Steps"}
           </button>
@@ -528,7 +596,7 @@ export function PackSizeCalculator() {
         {showSteps && <StepByStep steps={computed.steps} />}
 
         <div className="calc-diagram-card">
-          <h4>Pack Layout Diagram ({computed.spanS}S × {computed.rows}P = {computed.totalCells} cells)</h4>
+          <h4>Cell layout sketch ({computed.series}S{computed.parallel}P)</h4>
           <svg viewBox="0 0 400 180" className="pack-diagram" role="img" aria-label="Pack layout">
             <defs>
               <pattern id="modulePattern" patternUnits="userSpaceOnUse" width="36" height="36">
@@ -558,12 +626,18 @@ export function PackSizeCalculator() {
             })}
           </svg>
           <p className="calc-note">
-            {computed.spanS} series × {computed.rows} rows = {computed.totalCells} cells across {computed.moduleCount} modules
+            {computed.totalCells} cells across {computed.moduleCount} modules. Sketch shows up to 200 cells.
           </p>
         </div>
 
         <div className="ci-chart-wrap">
-          <div className="ci-chart-title">Power Draw vs C-rate & Heat Generation</div>
+          <div className="ci-chart-title">Power Draw vs C-rate & Resistive Loss</div>
+          <p className="calc-note">
+            Estimate per cell at nominal voltage, assuming equal current sharing and an illustrative resistance of {inputs.chemistry === "lfp" ? "0.85" : "1.2"} mΩ per cell.
+            At the same pack current, two identical parallel paths halve each cell’s current and reduce its resistive loss to one quarter.
+            Actual resistance varies. Check the cell data sheet for operating limits.{" "}
+            <a href="https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power">How I²R works</a>
+          </p>
           <ResponsiveContainer width="99%" height={280}>
             <ComposedChart data={computed.powerCurve} margin={{ top: 5, right: 20, left: 55, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -575,11 +649,10 @@ export function PackSizeCalculator() {
                 labelFormatter={(value) => `Power: ${value} kW`}
                 formatter={(value, name) => {
                   const numVal = Number(value);
-                  if (name === "cRate") return [`${numVal.toFixed(2)} C`, "C-rate"];
+                  if (name === "cRate" || name === "C-rate") return [`${numVal.toFixed(2)} C`, "C-rate"];
                   return [`${numVal.toFixed(1)} W`, "Heat/cell"];
                 }}
               />
-              <ReferenceLine yAxisId="left" y={computed.chemLimits.maxChargeC} stroke="#ef4444" strokeDasharray="5 5" label={{ value: "Max Charge C", fill: "#ef4444", fontSize: 10 }} />
               {currentPowerPoint && (
                 <ReferenceDot
                   x={inputs.powerDrawKw}
@@ -599,7 +672,7 @@ export function PackSizeCalculator() {
           <div className="calc-legend">
             <span><span className="legend-dot" style={{ background: "var(--accent)" }}></span> C-rate</span>
             <span><span className="legend-dot" style={{ background: "#f97316" }}></span> Heat/cell</span>
-            <span><span className="legend-dot" style={{ background: "#22c55e" }}></span> Your design point</span>
+            {currentPowerPoint && <span><span className="legend-dot" style={{ background: "#22c55e" }}></span> Your design point</span>}
           </div>
         </div>
 

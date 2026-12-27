@@ -292,7 +292,7 @@ export default async function CalculatorPage({ params }: Props) {
   ]);
 
   const methodologyNotes: Record<string, string> = {
-    "pack-size": "Uses basic electrical relationships: V_pack = S × V_cell, E_kWh = V_pack × P × Ah_cell / 1000. Mass is estimated from cell-level gravimetric density with a 25% overhead for module housing, bus bars, and cooling components.",
+    "pack-size": "Uses basic electrical relationships: V_pack = S × V_cell, E_kWh = V_pack × P × Ah_cell / 1000. The weight range adds an illustrative 22–40% to total cell mass for pack hardware.",
     "heat-generation": "Based on Joule heating: P_heat = I² × R. Temperature rise uses lumped thermal capacity: ΔT = Q / (m × c_p). Duty cycles model continuous (1C), pulse (3C 10s), and WLTC-derived current profiles.",
     "cooling-plate": "Uses internal flow correlations: Re = ρ × v × D_h / μ, Nu from Gnielinski correlation for turbulent flow. Heat transfer: Q = h × A × ΔT_lm. Pressure drop from Darcy-Weisbach with Moody friction factor.",
     "bus-bar": "DC resistance: R = ρ × L / A. Self-heating: ΔT = P_loss × R_th. Fuse sizing follows IEC 60269 derating curves for continuous and pulsed DC loads.",
