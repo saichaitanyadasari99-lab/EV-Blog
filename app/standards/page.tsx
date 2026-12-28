@@ -1,3 +1,4 @@
+import { NewsletterForm } from "@/components/NewsletterForm";
 import Image from "next/image";
 import type { Metadata } from "next";
 
@@ -610,6 +611,16 @@ export default function StandardsPage() {
           <a style={{textDecoration:"underline"}} href="https://cms.araiindia.com/MediaFiles/ARAI-Update_Q1_202122_11677.pdf#page=4">ARAI battery safety overview</a>.
         </p>
       </section>
+
+      <aside className="ep-brief" aria-labelledby="standards-brief-title">
+        <div>
+          <strong className="ep-kicker">EVPulse Weekly Brief</strong>
+          <h2 id="standards-brief-title">Could you spot the exception in a battery safety checklist?</h2>
+          <p>Get one EV engineering question and a worked answer by email each week. Free to join.</p>
+          <a href="/blog/ais-156">Preview the AIS-156 example →</a>
+        </div>
+        <NewsletterForm placement="standards" />
+      </aside>
 
       {/* Sections */}
       {SECTIONS.map((section) => (
