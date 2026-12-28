@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name><text>EVPulse 1 — Nominal energy</text></name>
+    <questiontext format="html"><text><![CDATA[<p>A class models 100 identical 3.2 V, 280 Ah cells. Model A is 100S1P. Model B is 50S2P. Which stores more nominal energy?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>A gives 320 V × 280 Ah. B gives 160 V × 560 Ah. Both products are 89,600 Wh. Comparing Ah alone misses the change in voltage.</p><p>Compare the EVPulse models at nominal voltage: <a href="https://www.evpulse.co.in/calculators/pack-size?s=100&amp;p=1&amp;cellv=3.2&amp;cap=280&amp;kw=32&amp;utm_source=community&amp;utm_medium=referral&amp;utm_campaign=pack_class_01">100S1P</a> and <a href="https://www.evpulse.co.in/calculators/pack-size?s=50&amp;p=2&amp;cellv=3.2&amp;cap=280&amp;kw=32&amp;utm_source=community&amp;utm_medium=referral&amp;utm_campaign=pack_class_01">50S2P</a>.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text"><text>A stores twice as much</text></answer>
+    <answer fraction="100" format="plain_text"><text>Both store 89.6 kWh</text></answer>
+    <answer fraction="0" format="plain_text"><text>B stores twice as much</text></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>EVPulse 2 — Pack current</text></name>
+    <questiontext format="html"><text><![CDATA[<p>A 32 kW DC load draws power from a simulated 100S1P pack at 320 V, then a 50S2P pack at 160 V. Ignore losses. What currents flow at the pack terminals, respectively?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Divide 32,000 W by each terminal voltage. Halving voltage doubles the current needed to deliver the same power.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="plain_text"><text>100 A and 200 A</text></answer>
+    <answer fraction="0" format="plain_text"><text>100 A and 50 A</text></answer>
+    <answer fraction="0" format="plain_text"><text>100 A and 100 A</text></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>EVPulse 3 — Cell current</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Model A has one series string carrying 100 A. Model B has two identical parallel strings sharing 200 A equally. Which model puts more current through each cell?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Every cell in a series string carries its string current. In B, each string carries 200 A divided by two. Equal sharing is an idealisation.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text"><text>A, because it has one string</text></answer>
+    <answer fraction="0" format="plain_text"><text>B, because its pack current is higher</text></answer>
+    <answer fraction="100" format="plain_text"><text>Neither. Each cell carries 100 A in both models.</text></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>EVPulse 4 — Cable loss</text></name>
+    <questiontext format="html"><text><![CDATA[<p>A common output cable has a fixed resistance of 2 milliohms. Pack A sends 100 A through it. Pack B sends 200 A through it. What are the respective resistive losses in this cable?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Convert 2 milliohms to 0.002 ohms. Multiply the squared cable current by 0.002. Doubling current quadruples this loss even when individual cell current stays the same.</p><p><a href="https://www.evpulse.co.in/ev-quiz?utm_source=community&amp;utm_medium=referral&amp;utm_campaign=ev_quiz_01&amp;utm_content=pack_class">Try five more EV questions with explanations</a>.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="plain_text"><text>20 W and 40 W</text></answer>
+    <answer fraction="100" format="plain_text"><text>20 W and 80 W</text></answer>
+    <answer fraction="0" format="plain_text"><text>20 W and 20 W</text></answer>
+  </question>
+</quiz>

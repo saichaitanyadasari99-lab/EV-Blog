@@ -27,6 +27,13 @@ export async function GET() {
     '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
     '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
     '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    '<item><title>100 cells, two pack layouts. Why does one cable lose four times the power?</title>'+
+    '<link>https://www.evpulse.co.in/calculators/pack-size?s=100&amp;p=1&amp;cellv=3.2&amp;cap=280&amp;kw=32&amp;utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=pack_class_01#pack-class</link>'+
+    '<guid isPermaLink="false">evpulse.co.in/class/pack-current-v1</guid>'+
+    '<pubDate>Mon, 28 Dec 2026 02:30:00 GMT</pubDate>'+
+    '<description><![CDATA[<p>Give half the class a <a href="https://www.evpulse.co.in/calculators/pack-size?s=100&amp;p=1&amp;cellv=3.2&amp;cap=280&amp;kw=32&amp;utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=pack_class_01">100S1P model</a> and the other half a <a href="https://www.evpulse.co.in/calculators/pack-size?s=50&amp;p=2&amp;cellv=3.2&amp;cap=280&amp;kw=32&amp;utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=pack_class_01">50S2P model</a>. Each team has 100 identical 3.2 V, 280 Ah cells and a 32 kW DC load. Predict which layout draws more current per cell.</p>'+
+    '<p>At nominal voltage the packs draw 100 A and 200 A. With equal sharing, both draw 100 A per cell. But a common 2 milliohm output cable dissipates 20 W versus 80 W. What changes if the load halves?</p>'+
+    '<p>Instructors can <a href="https://www.evpulse.co.in/evpulse-pack-class.xml">save four questions with worked feedback (Moodle XML)</a> and import them into a course question bank. Simulation only.</p>]]></description></item>'+
     '<item><title>EV team exercise — same battery cell, different safety standards?</title>'+
     '<link>'+base+'/blog/ais-156?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=ais_scope_01</link>'+
     '<guid isPermaLink="false">evpulse.co.in/club/ais-scope-v1</guid>'+

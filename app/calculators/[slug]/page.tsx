@@ -350,6 +350,25 @@ export default async function CalculatorPage({ params }: Props) {
         <strong>Test your EV maths.</strong> Five questions with worked answers
       </Link>
       <BriefBox placement="calculator" />
+      {slug === "pack-size" && (
+        <section className="panel" id="pack-class" aria-labelledby="pack-class-title" style={{ marginBlock: "2rem", lineHeight: 1.65 }}>
+          <h2 id="pack-class-title">100S1P vs 50S2P — does doubling amp-hours double energy?</h2>
+          <p>Use 100 identical 3.2 V, 280 Ah cells in each simulation. Before opening the models, predict which pack draws more current per cell at 32 kW.</p>
+          <p style={{ marginBlock: 12 }}>
+            <a style={{ textDecoration: "underline" }} href="/calculators/pack-size?s=100&amp;p=1&amp;cellv=3.2&amp;cap=280&amp;kw=32&amp;utm_source=ev_tool&amp;utm_medium=onsite&amp;utm_campaign=pack_class_01">Load 100S1P</a>
+            {" · "}
+            <a style={{ textDecoration: "underline" }} href="/calculators/pack-size?s=50&amp;p=2&amp;cellv=3.2&amp;cap=280&amp;kw=32&amp;utm_source=ev_tool&amp;utm_medium=onsite&amp;utm_campaign=pack_class_01">Load 50S2P</a>
+          </p>
+          <details>
+            <summary>Check your answer and compare output cable losses</summary>
+            <p>320 V × 280 Ah and 160 V × 560 Ah both give 89.6 kWh nominal. Dividing 32,000 W by each voltage gives 100 A and 200 A at the pack terminals. Two parallel paths share the second current equally in this model, so each cell carries 100 A in either layout.</p>
+            <p>One output cable carries the full pack current. At a fixed 0.002 Ω its loss is 100² × 0.002 = 20 W or 200² × 0.002 = 80 W. Halve the load and those losses fall to 5 W and 20 W. These estimates ignore voltage sag and use nominal voltage at the pack terminals.</p>
+            <p>Further reading — <a href="https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/battery-bank-wiring.html">series and parallel connections</a> and <a href="https://openstax.org/books/university-physics-volume-2/pages/9-key-equations">electric power equations</a>.</p>
+          </details>
+          <p style={{ marginTop: 16 }}>Teaching this exercise? Import the file into your Moodle question bank using Moodle XML. It includes answers and feedback.</p>
+          <a className="ep-download" href="/evpulse-pack-class.xml" download>Download four instructor questions (Moodle XML)</a>
+        </section>
+      )}
       {slug === "charging-cost-india" && (
         <section className="panel" aria-labelledby="home-charging-example" style={{ marginBlock: "2rem" }}>
           <h2 id="home-charging-example">How much does it cost to charge an EV for 100 km at home?</h2>
