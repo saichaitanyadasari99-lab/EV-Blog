@@ -1,3 +1,4 @@
+import { publishedArchive } from "@/lib/posts";
 import { getPublicSupabaseClient } from "@/lib/supabase/public";
 
 export const dynamic = "force-dynamic";
@@ -6,10 +7,11 @@ const xml = (s: string) => s.replace(/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\u
   .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 
 export async function GET() {
-  const { data, error } = await getPublicSupabaseClient().from("posts")
+  const { data: live, error } = await getPublicSupabaseClient().from("posts")
     .select("slug,title,excerpt,created_at").eq("published",true)
     .order("created_at",{ascending:false}).order("slug").limit(25).returns<Array<{slug:string;title:string;excerpt:string|null;created_at:string}>>();
-  if (error || !data?.length) return new Response("Feed temporarily unavailable", {status:503,headers:{"Retry-After":"300"}});
+  const data = error ? publishedArchive().slice(0, 25) : live;
+  if (!data?.length) return new Response("Feed temporarily unavailable", {status:503,headers:{"Retry-After":"300"}});
   const items = data.map(post => {
     const url = base + "/blog/" + encodeURIComponent(post.slug);
     const date = new Date(post.created_at);

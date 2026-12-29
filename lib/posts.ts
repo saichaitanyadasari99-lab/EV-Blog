@@ -65,9 +65,18 @@ function loadSeedPosts(): PostRecord[] {
   }
 }
 
+// Feed and sitemap recovery uses the same public, bundled articles as the archive.
+export function publishedArchive() {
+  return loadSeedPosts().filter(post => post.published && post.slug && post.title)
+    .sort((a,b) => Date.parse(b.created_at) - Date.parse(a.created_at) || a.slug.localeCompare(b.slug));
+}
+
 function loadSeedPostBySlug(slug: string): PostRecord | null {
+  if (!/^[a-z0-9-]+$/i.test(slug)) return null;
+  const filename = slug === "ioniq-5-800V-charging-behavior-review"
+    ? "ioniq-5-800-charging-behavior-review" : slug;
   try {
-    const filepath = path.join(SEED_DIR, `${slug}.json`);
+    const filepath = path.join(SEED_DIR, `${filename}.json`);
     if (!fs.existsSync(filepath)) return null;
     const raw = JSON.parse(fs.readFileSync(filepath, "utf-8")) as SeedPost;
     if (raw.published === false) return null;
@@ -95,11 +104,12 @@ export function canonicalCategory(category?: string | null) {
   return categoryAliases[key] ?? key;
 }
 
-export async function getPublishedPosts() {
+// Only full-text search needs the bodies of every article.
+async function readPosts(fullText: boolean): Promise<PostRecord[]> {
   const supabase = getPublicSupabaseClient();
   const { data, error } = await supabase
     .from("posts")
-    .select("*")
+    .select(fullText ? "*" : "id,created_at,updated_at,title,slug,excerpt,cover_url,category,tags,published,reading_time,tier,pullquote,stats")
     .eq("published", true)
     .order("created_at", { ascending: false });
 
@@ -109,9 +119,14 @@ export async function getPublishedPosts() {
   }
 
   // If Supabase returned no rows (e.g. table was cleared), serve from seed files
-  const posts = (data ?? []) as PostRecord[];
+  const posts = (data ?? []) as unknown as PostRecord[];
   if (posts.length === 0) return loadSeedPosts();
   return posts;
+}
+
+export async function getPublishedPosts(): Promise<PostRecord[]> {
+  const posts = await readPosts(false);
+  return posts.map(post => ({ ...post, content: null, markdown_content: null, faqs: null, references: null }));
 }
 
 export async function getPublishedPostBySlug(slug: string) {
@@ -130,7 +145,7 @@ export async function getPublishedPostBySlug(slug: string) {
 
   if (error) {
     console.error("getPublishedPostBySlug Supabase error:", error.message, "slug:", slug);
-    const seedPost = loadSeedPostBySlug(slug);
+    const seedPost = loadSeedPostBySlug(lookupSlug);
     if (seedPost) {
       console.log("✓ Loaded from seed:", slug);
       return seedPost;
@@ -153,7 +168,7 @@ export async function searchPublishedPosts(query: string) {
   const keyword = query.trim().toLowerCase();
   if (!keyword) return [] as PostRecord[];
 
-  const posts = await getPublishedPosts();
+  const posts = await readPosts(true);
   return posts.filter((post) => {
     const hay = [
       post.title,

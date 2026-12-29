@@ -1,3 +1,4 @@
+import { publishedArchive } from "@/lib/posts";
 import { MetadataRoute } from "next";
 import { getPublicSupabaseClient } from "@/lib/supabase/public";
 
@@ -21,10 +22,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.evpulse.co.in";
 
   const supabase = getPublicSupabaseClient();
-  const { data: posts } = await supabase
+  const { data: live, error } = await supabase
     .from("posts")
     .select("slug, updated_at, created_at")
-    .eq("published", true) as unknown as { data: { slug: string; updated_at: string | null; created_at: string }[] | null };
+    .eq("published", true) as unknown as { data: { slug: string; updated_at: string | null; created_at: string }[] | null; error: unknown };
+  const posts = error ? publishedArchive() : live;
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: "daily", priority: 1 },

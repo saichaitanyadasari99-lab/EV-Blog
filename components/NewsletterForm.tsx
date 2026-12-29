@@ -1,12 +1,29 @@
 "use client";
 
 import { ShareWorksheet } from "./ShareWorksheet";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function NewsletterForm({ compact = false, placement = "home" }: { compact?: boolean; placement?: "home" | "article" | "calculator" | "worksheet" | "quiz" | "standards" }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+
+  const [restricted, setRestricted] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/newsletter/availability", { signal: controller.signal })
+      .then(res => res.ok ? res.json() : null)
+      .then(data => { if (!controller.signal.aborted) setRestricted(data?.restricted === true); })
+      .catch(() => { /* Leave the normal form available if the check fails. */ });
+    return () => controller.abort();
+  }, []);
+
+  if (restricted && status !== "success" && status !== "loading") {
+    return <div role="status">
+      <p>Email signup is temporarily unavailable. You can still follow EVPulse in your RSS reader.</p>
+      <a href="/feed.xml" style={{ textDecoration: "underline" }}>Open the free EVPulse feed</a>
+    </div>;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
