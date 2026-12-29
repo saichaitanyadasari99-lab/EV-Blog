@@ -104,10 +104,19 @@ export function canonicalCategory(category?: string | null) {
   return categoryAliases[key] ?? key;
 }
 
+// The same project-wide quota restriction also blocks public Storage downloads.
+// Only adjust the rendered copy. A successful read restores the original cover.
+function archiveCover(post: PostRecord, status: number, message: string): PostRecord {
+  if (status !== 402 && !message.includes("exceed_egress_quota")) return post;
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
+  if (!base || !post.cover_url?.startsWith(base + "/storage/v1/object/public/")) return post;
+  return { ...post, cover_url: null };
+}
+
 // Only full-text search needs the bodies of every article.
 async function readPosts(fullText: boolean): Promise<PostRecord[]> {
   const supabase = getPublicSupabaseClient();
-  const { data, error } = await supabase
+  const { data, error, status } = await supabase
     .from("posts")
     .select(fullText ? "*" : "id,created_at,updated_at,title,slug,excerpt,cover_url,category,tags,published,reading_time,tier,pullquote,stats")
     .eq("published", true)
@@ -115,7 +124,7 @@ async function readPosts(fullText: boolean): Promise<PostRecord[]> {
 
   if (error) {
     console.error("getPublishedPosts error:", error.message);
-    return loadSeedPosts();
+    return loadSeedPosts().map(post => archiveCover(post, status, error.message ?? ""));
   }
 
   // If Supabase returned no rows (e.g. table was cleared), serve from seed files
@@ -136,7 +145,7 @@ export async function getPublishedPostBySlug(slug: string) {
     ? "ioniq-5-800V-charging-behavior-review"
     : normalized;
   const supabase = getPublicSupabaseClient();
-  const { data, error } = await supabase
+  const { data, error, status } = await supabase
     .from("posts")
     .select("*")
     .eq("slug", lookupSlug)
@@ -148,7 +157,7 @@ export async function getPublishedPostBySlug(slug: string) {
     const seedPost = loadSeedPostBySlug(lookupSlug);
     if (seedPost) {
       console.log("✓ Loaded from seed:", slug);
-      return seedPost;
+      return archiveCover(seedPost, status, error.message ?? "");
     }
     console.error("✗ Not found in seed either:", slug);
     return null;
