@@ -41,7 +41,6 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 const jetBrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
-  weight: ["400", "500"],
   subsets: ["latin"],
   display: "swap",
 });
