@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV coolant flow worksheet • Can 8 L/min carry 6.5 kW? | EVPulse</title>
+<meta name="description" content="Calculate battery coolant outlet temperature and required flow in L/min. A printable two-team heat balance exercise with worked answers for EV engineering classes.">
+<link rel="canonical" href="https://www.evpulse.co.in/ev-coolant-flow-lab.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf5f5;color:#112e39;font:1.06rem/1.55 system-ui,sans-serif}
+main{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2.5rem);background:white}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;color:#00665f;font-size:.88rem;font-weight:750;letter-spacing:.06em}
+h1{font-size:clamp(1.85rem,5vw,2.7rem);line-height:1.12;letter-spacing:-.035em}h2{font-size:1.22rem;margin:0}
+a{color:#00635d;text-underline-offset:.18em}a:focus-visible,summary:focus-visible{outline:3px solid #b34c00;outline-offset:3px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}section{padding:1rem;background:#e8f7f2;border-top:4px solid #087266}
+section+section{background:#edf3fe;border-color:#245da6}section p{margin:.5rem 0}
+small,footer{font-size:.91rem}details{margin:1.5rem 0;border:1px solid #97bbb9;padding:1rem;border-radius:.45rem}
+summary{font-weight:bold;cursor:pointer;color:#00635d}footer{padding-top:1rem;border-top:1px solid #97bbb9}
+@media(max-width:32rem){.rows{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:17mm}body,main{background:white;padding:0;font-size:11pt}details:not([open]),.online{display:none}details[open]{break-inside:avoid}section{padding:.65rem}header:after{content:"evpulse.co.in/ev-coolant-flow-lab.html"}}
+</style>
+</head>
+<body><main>
+<header><a href="https://www.evpulse.co.in/">EVPULSE</a><span>THERMAL LAB / 05 MIN</span></header>
+<h1>Can 8 L/min carry 6.5 kW without crossing 35 °C?</h1>
+<p>A battery test rig transfers 6,500 W into a coolant stream entering at 28 °C. The team wants the mixed outlet at or below 35 °C. Two groups disagree over how much flow they need. Vote before calculating.</p>
+<p><strong>Model assumptions</strong> · Steady flow, no phase change and all the heat enters the coolant. Use constant density 1.04 kg/L and specific heat 3,500 J/(kg·K) for this example.</p>
+<div class="rows">
+<section><h2>Team A · 8 L/min</h2><p>Convert litres per minute to kg/s. How hot is the outlet?</p><p>Outlet ______ °C</p></section>
+<section><h2>Team B · 16 L/min</h2><p>Predict what halves when the flow doubles. Check your answer.</p><p>Outlet ______ °C</p></section>
+</div>
+<p><strong>Swap results.</strong> Find the minimum flow for a 7 K rise. If one team reports 0.255 L/min, which conversion did they miss?</p>
+<p>Mass flow (kg/s) = flow (L/min) × 1.04 ÷ 60<br>Rise (K) = 6,500 ÷ (mass flow × 3,500)</p>
+<details><summary>Reveal the worked answers</summary>
+<p><b>A · 41.39 °C.</b> At 8 L/min the mass flow is 0.1387 kg/s. Using the unrounded value gives a 13.39 K rise. The outlet misses the target by 6.39 °C.</p>
+<p><b>B · 34.70 °C.</b> At 16 L/min the rise halves to 6.70 K. The inlet stays at 28 °C. Only B meets this bulk outlet target.</p>
+<p><b>Minimum · 15.31 L/min.</b> 6,500 ÷ (3,500 × 7) ≈ 0.2653 kg/s. Divide by 1.04 to get 0.2551 L/s, then multiply by 60 to get L/min. A result of 0.255 L/min has the wrong time unit.</p>
+</details>
+<p><small>This balance estimates bulk temperature only. It cannot determine cell hot spots, pump pressure or safe operating limits. <a href="https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node131.html">Heat balance reference · MIT §18.5</a></small></p>
+<footer>
+<p class="online"><a href="https://www.evpulse.co.in/calculators/cooling-plate?utm_source=reader&amp;utm_medium=referral&amp;utm_campaign=coolant_lab_01">Check the flow in the EVPulse calculator</a> · <a href="https://www.evpulse.co.in/ev-quiz?utm_source=reader&amp;utm_medium=referral&amp;utm_campaign=ev_quiz_01&amp;utm_content=coolant_lab">Try five EV questions</a></p>
+<span class="online">Teaching a group? Print with answers closed for students or open for the instructor. Save this page as HTML for offline use. Links require internet access.</span>
+</footer>
+</main></body></html>
