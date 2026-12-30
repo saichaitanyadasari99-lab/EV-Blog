@@ -29,6 +29,12 @@ export async function GET() {
     '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
     '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
     '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    '<item><title>Can 8 L/min carry 6.5 kW? A two-team EV coolant flow lab</title>'+
+    '<link>'+base+'/ev-coolant-flow-lab.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=coolant_lab_01</link>'+
+    '<guid isPermaLink="false">evpulse.co.in/class/coolant-flow-v1</guid>'+
+    '<pubDate>Wed, 30 Dec 2026 02:32:00 GMT</pubDate>'+
+    '<description><![CDATA[<p>Give two student teams the same 6.5 kW load and 28 °C inlet. One gets 8 L/min and the other gets 16 L/min. Which outlet stays below 35 °C? Ask what halves when flow doubles.</p>'+
+    '<p><a href="'+base+'/ev-coolant-flow-lab.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=coolant_lab_01">Print the worksheet or reveal the calculation</a>. The exercise works offline once saved. No signup needed.</p>]]></description></item>'+
     '<item><title>100 cells, two pack layouts. Why does one cable lose four times the power?</title>'+
     '<link>https://www.evpulse.co.in/calculators/pack-size?s=100&amp;p=1&amp;cellv=3.2&amp;cap=280&amp;kw=32&amp;utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=pack_class_01#pack-class</link>'+
     '<guid isPermaLink="false">evpulse.co.in/class/pack-current-v1</guid>'+
