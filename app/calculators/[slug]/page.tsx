@@ -294,7 +294,7 @@ export default async function CalculatorPage({ params }: Props) {
   const methodologyNotes: Record<string, string> = {
     "pack-size": "Uses basic electrical relationships: V_pack = S × V_cell, E_kWh = V_pack × P × Ah_cell / 1000. The weight range adds an illustrative 22–40% to total cell mass for pack hardware.",
     "heat-generation": "Based on Joule heating: P_heat = I² × R. Temperature rise uses lumped thermal capacity: ΔT = Q / (m × c_p). Duty cycles model continuous (1C), pulse (3C 10s), and WLTC-derived current profiles.",
-    "cooling-plate": "Uses internal flow correlations: Re = ρ × v × D_h / μ, Nu from Gnielinski correlation for turbulent flow. Heat transfer: Q = h × A × ΔT_lm. Pressure drop from Darcy-Weisbach with Moody friction factor.",
+    "cooling-plate": "Required flow uses the bulk heat balance with constant properties and a minimum modelled temperature rise of 1 K. Set the target above the inlet. The model uses Nu = 3.66 below Re 2,300 and Nu = 0.023 Re^0.8 Pr^0.4 otherwise. Treat the transition region and rectangular channel estimates as approximate. Pressure drop covers straight channels only. These results do not establish cell temperatures or pump suitability.",
     "bus-bar": "DC resistance: R = ρ × L / A. Self-heating: ΔT = P_loss × R_th. Fuse sizing follows IEC 60269 derating curves for continuous and pulsed DC loads.",
     "soc-estimator": "SOC is determined from OCV using chemistry-specific polynomial curve fits for LFP, NMC, and NCA. Temperature compensation applies Nernst-derived correction factors from -20°C to 60°C.",
     "charging-time": "CC phase: t_CC = (SOC_target - SOC_start) × E_pack / P_charger. CV taper uses exponential decay model fitted to typical Li-ion charge acceptance above 80% SOC.",
@@ -343,6 +343,13 @@ export default async function CalculatorPage({ params }: Props) {
 
       <section className="calc-container calc-container-wide" aria-labelledby="calc-inputs-heading">
         <h2 id="calc-inputs-heading" className="sr-only">Calculator Inputs</h2>
+        {slug === "cooling-plate" && (
+          <p style={{ marginBottom: "1rem", lineHeight: 1.65 }}>
+            <strong>Classroom challenge · </strong>
+            <a style={{ textDecoration: "underline" }} href="/ev-coolant-flow-lab.html?utm_source=ev_tool&amp;utm_medium=onsite&amp;utm_campaign=coolant_lab_01">Can 8 L/min carry 6.5 kW?</a>{" "}
+            <a style={{ textDecoration: "underline" }} href="/ev-coolant-flow-lab.html" download>Save the offline worksheet (HTML)</a>
+          </p>
+        )}
         <Component />
       </section>
 
