@@ -19,10 +19,7 @@ export function NewsletterForm({ compact = false, placement = "home" }: { compac
   }, []);
 
   if (restricted && status !== "success" && status !== "loading") {
-    return <div role="status">
-      <p>Email signup is temporarily unavailable. You can still follow EVPulse in your RSS reader.</p>
-      <a href="/feed.xml" style={{ textDecoration: "underline" }}>Open the free EVPulse feed</a>
-    </div>;
+    return <ReaderOptions showChallenge={placement !== "quiz" && !compact} />;
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -148,5 +145,48 @@ export function NewsletterForm({ compact = false, placement = "home" }: { compac
         </span>
       )}
     </form>
+  );
+}
+
+function ReaderOptions({ showChallenge }: { showChallenge: boolean }) {
+  const feed = "https://www.evpulse.co.in/feed.xml";
+  const question = "An EV battery gains 36 kWh at an average stored power of 72 kW. How many minutes does it take?";
+  const invite = question + "\nCompare answers with your team in this free five-question EV quiz. No signup needed.\nhttps://www.evpulse.co.in/ev-quiz?utm_source=reader&utm_medium=referral&utm_campaign=ev_quiz_01&utm_content=brief_challenge";
+  const [result, setResult] = useState({ note: "", manual: "" });
+
+  async function copy(text: string, note: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setResult({ note, manual: "" });
+    } catch {
+      setResult({ note: "Select the text below and copy it.", manual: text });
+    }
+  }
+
+  return (
+    <div style={{ display: "grid", gap: 12, minWidth: 0, lineHeight: 1.55 }}>
+      <div>
+        <p>Email signup is temporarily unavailable. Follow new articles by pasting the feed link into your RSS reader.</p>
+        <div style={{ display: "flex", gap: "0 16px", alignItems: "center", flexWrap: "wrap" }}>
+          <button className="ep-copy" type="button" onClick={() => copy(feed, "Feed link copied.")}>Copy RSS link</button>
+          <a href="/feed.xml" style={{ textDecoration: "underline" }}>Open the feed</a>
+        </div>
+      </div>
+      {showChallenge && (
+        <div style={{ borderTop: "1px solid var(--border)", paddingTop: 12 }}>
+          <strong>Challenge your study group</strong>
+          <p>{question}</p>
+          <button type="button" className="ep-copy" onClick={() => copy(invite, "Question and quiz link copied. Paste them into your group chat.")}>
+            Copy question and quiz link
+          </button>
+        </div>
+      )}
+      <div role="status">{result.note}</div>
+      {result.manual && (
+        <textarea aria-label="Text to copy" readOnly rows={result.manual === feed ? 2 : 6}
+          value={result.manual} onFocus={event => event.currentTarget.select()}
+          style={{ width: "100%", minWidth: 0, padding: 8, background: "var(--surface)", color: "var(--text)" }} />
+      )}
+    </div>
   );
 }
