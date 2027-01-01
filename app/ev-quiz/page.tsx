@@ -21,6 +21,7 @@ export default function EVQuiz() {
       <h2>Practise the calculations</h2>
       <p>Each question uses a simplified example. Real charging power varies with the vehicle, temperature and battery level. The example uses an illustrative electricity price in rupees.</p>
       <ul>
+        <li><a href="/ev-charging-curve-cards.html">Teaching a group? Print four EV charging curve cards</a></li>
         <li><a href="/calculators/charging-time">Estimate charging time</a></li>
         <li><a href="/resources/battery-loss">Compare heat loss at different currents</a></li>
         <li><a href="/blog/ev-battery-percentage-wrong-coulomb-counting-explained-beginners">Why the battery percentage can drift</a></li>

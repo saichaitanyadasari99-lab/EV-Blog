@@ -29,6 +29,12 @@ export async function GET() {
     '<title>EVPulse | Battery engineering</title><link>'+base+'/</link>'+
     '<description>Practical articles on EV batteries, charging and battery management systems.</description>'+
     '<language>en</language><atom:link href="'+base+'/feed.xml" rel="self" type="application/rss+xml"/>'+
+    '<item><title>EV charging curves in class — four team cards on one A4 sheet</title>'+
+    '<link>'+base+'/ev-charging-curve-cards.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=charge_cards_01</link>'+
+    '<guid isPermaLink="false">evpulse.co.in/class/charging-curves-v1</guid>'+
+    '<pubDate>Fri, 01 Jan 2027 02:30:00 GMT</pubDate>'+
+    '<description><![CDATA[<p>Which team stores 18 kWh in 12 minutes? Hand each group a different charging curve, compare answers, then end the session four minutes early and see who leads.</p>'+
+    '<p><a href="'+base+'/ev-charging-curve-cards.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=charge_cards_01">Print the cards and open the worked answers</a>. Each card includes an optional EV quiz. No signup required.</p>]]></description></item>'+
     '<item><title>Can 8 L/min carry 6.5 kW? A two-team EV coolant flow lab</title>'+
     '<link>'+base+'/ev-coolant-flow-lab.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=coolant_lab_01</link>'+
     '<guid isPermaLink="false">evpulse.co.in/class/coolant-flow-v1</guid>'+

@@ -77,6 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/ev-battery-equivalent-full-cycles-worksheet.pdf`, priority: 0.7 },
     { url: `${baseUrl}/ev-ac-charging-time-challenge.html`, priority: 0.8 },
     { url: `${baseUrl}/ev-coolant-flow-lab.html`, priority: 0.8 },
+    { url: `${baseUrl}/ev-charging-curve-cards.html`, priority: 0.8 },
     ...calculatorPages,
     ...categoryPages,
     ...blogPages,
