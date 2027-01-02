@@ -113,16 +113,43 @@ function archiveCover(post: PostRecord, status: number, message: string): PostRe
   return { ...post, cover_url: null };
 }
 
-// Only full-text search needs the bodies of every article.
+// Bounded per warm server instance. Only two public lists, never user queries,
+// individual slugs, signup checks or authenticated data.
+const listColumns = "id,created_at,updated_at,title,slug,excerpt,cover_url,category,tags,published,reading_time,tier,pullquote,stats";
+const lists = new Map<boolean, { until: number; rows: PostRecord[] }>();
+const pending = new Map<boolean, Promise<PostRecord[]>>();
+let quotaRetryAt = 0;
+
+function noteQuota(status: number, message: string) {
+  if (status === 402 || message.includes("exceed_egress_quota")) {
+    quotaRetryAt = Date.now() + 60_000;
+    lists.clear();
+  }
+}
+
 async function readPosts(fullText: boolean): Promise<PostRecord[]> {
+  const now = Date.now();
+  if (now < quotaRetryAt) return loadSeedPosts().map(post => archiveCover(post, 402, ""));
+  const cached = lists.get(fullText);
+  if (cached && now < cached.until) return structuredClone(cached.rows);
+  let request = pending.get(fullText);
+  if (!request) {
+    request = fetchPublishedList(fullText).finally(() => pending.delete(fullText));
+    pending.set(fullText, request);
+  }
+  return structuredClone(await request);
+}
+
+async function fetchPublishedList(fullText: boolean): Promise<PostRecord[]> {
   const supabase = getPublicSupabaseClient();
   const { data, error, status } = await supabase
     .from("posts")
-    .select(fullText ? "*" : "id,created_at,updated_at,title,slug,excerpt,cover_url,category,tags,published,reading_time,tier,pullquote,stats")
+    .select(fullText ? listColumns + ",content" : listColumns)
     .eq("published", true)
     .order("created_at", { ascending: false });
 
   if (error) {
+    noteQuota(status, error.message ?? "");
     console.error("getPublishedPosts error:", error.message);
     return loadSeedPosts().map(post => archiveCover(post, status, error.message ?? ""));
   }
@@ -130,6 +157,9 @@ async function readPosts(fullText: boolean): Promise<PostRecord[]> {
   // If Supabase returned no rows (e.g. table was cleared), serve from seed files
   const posts = (data ?? []) as unknown as PostRecord[];
   if (posts.length === 0) return loadSeedPosts();
+  if (Date.now() >= quotaRetryAt) {
+    lists.set(fullText, { until: Date.now() + 60_000, rows: posts });
+  }
   return posts;
 }
 
@@ -144,6 +174,11 @@ export async function getPublishedPostBySlug(slug: string) {
   const lookupSlug = normalized === "ioniq-5-800v-charging-behavior-review"
     ? "ioniq-5-800V-charging-behavior-review"
     : normalized;
+  if (Date.now() < quotaRetryAt) {
+    const archived = loadSeedPostBySlug(lookupSlug);
+    if (archived) return archiveCover(archived, 402, "");
+    // A new article may not have a bundled copy. Always try the live lookup.
+  }
   const supabase = getPublicSupabaseClient();
   const { data, error, status } = await supabase
     .from("posts")
@@ -153,6 +188,7 @@ export async function getPublishedPostBySlug(slug: string) {
     .single();
 
   if (error) {
+    noteQuota(status, error.message ?? "");
     console.error("getPublishedPostBySlug Supabase error:", error.message, "slug:", slug);
     const seedPost = loadSeedPostBySlug(lookupSlug);
     if (seedPost) {
